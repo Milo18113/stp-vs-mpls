@@ -23,6 +23,8 @@ Esta etapa responde a lo que pidió el profesor antes de construir los escenario
 | `capturas/` | Se crea al correr: los 11 archivos `.pcap` para abrir en Wireshark. |
 | `figuras/` | Capturas de pantalla de Wireshark para el informe (sección 5). |
 
+En el repositorio, `resultados/`, `capturas/` y `capturas_pantalla/` son de la corrida de Emilio (21 nov). La de Andrés, con sus salidas, sus `.pcap` y las figuras del informe, está en [`corrida_andres/`](corrida_andres/).
+
 ---
 
 ## 0. Preparar un Ubuntu donde correr todo
