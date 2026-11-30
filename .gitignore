@@ -1,2 +1,6 @@
 # Agent directories
 /.claude
+
+# Python
+__pycache__/
+*.pyc
