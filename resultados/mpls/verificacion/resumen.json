@@ -1,0 +1,80 @@
+{
+  "fecha": "2026-11-30T16:53:09",
+  "kernel": "7.0.0-38-generic",
+  "iproute2": "ip utility, iproute2-6.1.0, libbpf 1.3.0",
+  "mtu_nucleo": 1600,
+  "lsp": [
+    {
+      "flujo": "A",
+      "medio": "n2",
+      "push": 100,
+      "swap": 101
+    },
+    {
+      "flujo": "B",
+      "medio": "n3",
+      "push": 200,
+      "swap": 201
+    }
+  ],
+  "pruebas": [
+    {
+      "id": "M1",
+      "descripcion": "Rutas, LSP y sysctl se aplican sin errores y H1 recibe respuesta de .11 y .12",
+      "esperado": "ningún comando con error",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "id": "M2",
+      "descripcion": "H1 alcanza 10.0.2.11 (flujo A)",
+      "esperado": "0 % de pérdida",
+      "ok": true,
+      "detalle": "0 % de pérdida"
+    },
+    {
+      "id": "M3",
+      "descripcion": "H1 alcanza 10.0.2.12 (flujo B)",
+      "esperado": "0 % de pérdida",
+      "ok": true,
+      "detalle": "0 % de pérdida"
+    },
+    {
+      "id": "M4",
+      "descripcion": "LSP-A por r2: entra con 100 y sale con 101, hacia 10.0.2.11",
+      "esperado": "pings con 100 en r2-eth0 y con 101 en r2-eth1",
+      "ok": true,
+      "detalle": "r2-eth0 (100): 5, r2-eth1 (101): 5"
+    },
+    {
+      "id": "M5",
+      "descripcion": "LSP-B por r3: entra con 200 y sale con 201, hacia 10.0.2.12",
+      "esperado": "pings con 200 en r3-eth0 y con 201 en r3-eth1",
+      "ok": true,
+      "detalle": "r3-eth0 (200): 5, r3-eth1 (201): 5"
+    },
+    {
+      "id": "M6",
+      "descripcion": "Los flujos no se mezclan: cada router del medio solo lleva etiquetas de su LSP",
+      "esperado": "0 paquetes etiquetados hacia el otro destino",
+      "ok": true,
+      "detalle": "paquetes cruzados: 0"
+    },
+    {
+      "id": "M7",
+      "descripcion": "R4 quita las etiquetas: a H2 (r4-eth2) llega IP sin etiqueta de los dos flujos",
+      "esperado": "IP hacia .11 y .12, nada con etiqueta",
+      "ok": true,
+      "detalle": "sin etiqueta: {'A': 5, 'B': 5}, con etiqueta: 0"
+    },
+    {
+      "id": "M8",
+      "descripcion": "Los dos flujos TCP a la vez (5 s) suman más de 15 Mbps (un solo camino da como máximo 10)",
+      "esperado": "> 15 Mbps en total y > 5 por flujo",
+      "ok": true,
+      "detalle": "suma 18.69 Mbps: A = 9.34, B = 9.35"
+    }
+  ],
+  "aprobadas": 8,
+  "total": 8
+}

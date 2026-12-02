@@ -1,8 +1,8 @@
 # Plan del proyecto STP vs MPLS
 
-Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cuándo está lista. Sale de la [propuesta v2](Propuesta%20de%20Proyecto%20de%20Redes%20STP%20vs%20MPLS.md) (ya ajustada al feedback del profesor), de las instrucciones del proyecto y del estado real del repositorio.
+Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cuándo está lista. Sale de la [propuesta v2](indicaciones/Propuesta%20de%20Proyecto%20de%20Redes%20STP%20vs%20MPLS.md) (ya ajustada al feedback del profesor), de las instrucciones del proyecto y del estado real del repositorio.
 
-**Última actualización:** 2026-12-01 · Emilio
+**Última actualización:** 2026-12-02 · Andrés (con agente)
 
 ## Fechas
 
@@ -32,8 +32,8 @@ Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cu
 |---|---|---|---|
 | [0. Etapa 1: validar Mininet y MPLS](#fase-0--etapa-1-validar-mininet-y-mpls) | Ambos | — | ✅ Completa |
 | [1. STP](#fase-1--escenario-stp) | Emilio | Andrés | 🟡 Código y verificación listos (6 de 6); faltan tormenta y revisión |
-| [2. MPLS](#fase-2--escenario-mpls) | Andrés | Emilio | 🟡 Código listo; faltan evidencia y revisión |
-| [3. Medición](#fase-3--medición) | Andrés | Emilio | 🟡 Código listo y pruebas del dominio pasan; faltan las corridas |
+| [2. MPLS](#fase-2--escenario-mpls) | Andrés | Emilio | 🟡 Código y verificación listos (8 de 8); falta revisión |
+| [3. Medición](#fase-3--medición) | Andrés | Emilio | 🟡 Corrida final lista (STP 9,48 Mbps, MPLS 18,96 Mbps); falta revisión |
 | [4. Dashboard](#fase-4--dashboard) | Emilio | Andrés | ⬜ Pendiente |
 | [5. Revisión final, informe y entrega](#fase-5--revisión-final-informe-y-entrega-mié-2-dic) | Ambos | — | ⬜ Pendiente |
 | [6. Defensa](#fase-6--preparar-la-defensa-después-de-la-entrega) | Ambos | — | ⬜ Después de la entrega |
@@ -84,8 +84,9 @@ Responsable: **Emilio** · Revisa: **Andrés**
 Responsable: **Andrés** · Revisa: **Emilio**
 
 - [x] **T2.1** `escenarios/mpls.py` y `verificar_mpls.py` (pruebas M1–M8), pasados de la etapa 1 — ✅ 30 nov · Andrés · evidencia: commit 350bfca
-- [ ] **T2.2** Correr `sudo python3 -m experimentos.verificar_mpls` en la VM y guardar la evidencia — **para mar 1, noche**
+- [x] **T2.2** Correr `sudo python3 -m experimentos.verificar_mpls` en la VM y guardar la evidencia — ✅ 2026-11-30 · Andrés · evidencia: `resultados/mpls/verificacion/` (8 de 8, con los `.pcap` de R2, R3 y R4); capturas de pantalla de las etiquetas de cada LSP: `etapa1/corrida_andres/figuras/fig6*` y `fig7*`
   - Listo cuando: M1–M8 pasan, los dos flujos TCP juntos superan 15 Mbps y `resultados/mpls/verificacion/` (con los `.pcap` por flujo) está en el repo. Capturas de pantalla de Wireshark con las etiquetas de cada LSP.
+  - Resultado: 8 de 8. LSP-A entra a R2 con 100 y sale con 101; LSP-B entra a R3 con 200 y sale con 201; nada cruzado; R4 entrega 20 ICMP sin etiqueta. M8: A = 9,34 y B = 9,35 Mbps (suma 18,7); 6,90 MB por R2 y 6,89 MB por R3.
 - [ ] **T2.3** Emilio revisa `mpls.py` y `verificar_mpls.py` — **para mié 2, mediodía**
 
 ## Fase 3 — Medición
@@ -94,12 +95,16 @@ Responsable: **Andrés** · Revisa: **Emilio**
 
 - [x] **T3.1** `medicion.py`, `correr.py`, `domain/estadistica.py`, `domain/parseo.py` y `resultados.py` — ✅ 30 nov · Andrés · evidencia: commit 350bfca
 - [x] **T3.2** Pruebas del dominio sin la VM (`python -m unittest discover -s tests -v`) — ✅ 2026-12-01 · Emilio · evidencia: 19 de 19 pasan en Windows
-- [ ] **T3.3** Corrida de prueba: `sudo python3 -m experimentos.correr --repeticiones 1 --duracion 10` — **para mar 1, noche**
+- [x] **T3.3** Corrida de prueba: `sudo python3 -m experimentos.correr --repeticiones 1 --duracion 10` — ✅ 2026-11-30 · Andrés · evidencia: salida del 30 nov 16:53 (STP 9,46 Mbps, MPLS 18,92 Mbps); sus JSON quedaron en `resultados/*/anteriores/` de la VM de Andrés, fuera del repo
   - Listo cuando: termina sin errores y escribe un JSON por escenario con los dos flujos y el RTT.
-- [ ] **T3.4** Corrida final: `sudo python3 -m experimentos.correr` (5 repeticiones de 30 s por escenario, intercaladas, unos 10 min) — **para mar 1, noche** (a más tardar mié 2 en la mañana)
+- [x] **T3.4** Corrida final: `sudo python3 -m experimentos.correr` (5 repeticiones de 30 s por escenario, intercaladas, unos 10 min) — ✅ 2026-11-30 · Andrés · evidencia: `resultados/stp/rep_01…05.json`, `resultados/mpls/rep_01…05.json`, `resultados/resumen.json` y `resultados/bitacora_correr.txt`
   - Listo cuando: `resultados/stp/rep_01…05.json`, `resultados/mpls/rep_01…05.json`, `resultados/resumen.json` y `bitacora_correr.txt` están en el repo.
-- [ ] **T3.5** Comprobar que los resultados tengan sentido antes de usarlos — Andrés, con Emilio
+- [x] **T3.5** Comprobar que los resultados tengan sentido antes de usarlos — Andrés, con Emilio — ✅ 2026-11-30 · Andrés · evidencia: `resultados/resumen.json` recalculado a partir de los 10 JSON (coinciden)
   - Listo cuando: la suma en STP se acerca a 10 Mbps, en MPLS a 20 Mbps y el CV es bajo. Si no, se investiga y se anota la causa antes de seguir; no se ajustan los números.
+  - Resultado: suma STP 9,48 ± 0,03 Mbps y MPLS 18,96 ± 0,06 Mbps (2,00 veces), CV 0,3 % en los dos. Los dos usan el 94,8 % de sus caminos, cerca del máximo de TCP con tramas de 1500 bytes (~95,5 %).
+  - Resultados no esperados, para el informe (rúbrica 2e):
+    - En STP, la repetición 2 repartió 9,09 / 0,42 Mbps entre A y B, mientras las otras cuatro repartieron ~4,75 / 4,75. Los dos flujos compiten por un solo enlace y TCP Cubic no garantiza un reparto parejo sin pérdidas; la suma no cambia.
+    - El RTT bajo carga es mayor en MPLS (779 ms, máximo 1,21–1,23 s, 4–7 % de pings perdidos) que en STP (182 ms, sin pérdidas). Es *bufferbloat*: en MPLS cada flujo llena la cola de 1000 paquetes de su enlace (1000 × 1518 B a 10 Mbps = 1,214 s), con ~320 retransmisiones por flujo; en STP la cola no se llenó (0 retransmisiones). No es una propiedad de STP ni de MPLS al reenviar.
 - [ ] **T3.6** Emilio revisa `medicion.py`, `correr.py` y `domain/` — **para mié 2, mediodía**
 
 ## Fase 4 — Dashboard
@@ -171,6 +176,7 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 - **Formato del informe** (Word, Google Docs o Markdown a PDF) y dónde se escribe. Las instrucciones del proyecto no lo especifican.
 - **Hora exacta de entrega** en D2L el mié 2 dic.
 - **Presentación:** día exacto y si se piden diapositivas. Las instrucciones solo dicen que en la presentación final hay que poder explicar cualquier parte; no mencionan diapositivas.
+  - Propuesta (Andrés, con agente, 2 dic): la rúbrica, criterio 1a, evalúa «el uso de alguna herramienta TIC como PowerPoint» en la presentación, así que conviene preparar diapositivas aunque el profesor no las pida explícitamente.
 
 ## Bitácora
 
@@ -178,3 +184,5 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 |---|---|---|
 | 2026-12-01 | Emilio (con agente) | Se crea el plan a partir de la propuesta v2, los README y el plan del 29 nov. Estado inicial: fase 0 completa; fases 1–3 con código listo; T3.2 verificado (19 de 19 pruebas del dominio pasan). |
 | 2026-12-01 | Emilio (con agente) | T1.2 completa: `verificar_stp` 6 de 6 en la VM, evidencia en `resultados/stp/verificacion/` y capturas de `ovs-appctl stp/show` de s1 a s4. |
+| 2026-12-02 | Andrés (con agente) | T2.2, T3.3, T3.4 y T3.5 completas con las corridas del 30 nov en la VM de Andrés (Ubuntu 24.04.5, kernel 7.0.0-38, VMware): `verificar_mpls` 8 de 8 y medición final con STP 9,48 Mbps y MPLS 18,96 Mbps. Para T2.2 se usan como capturas de pantalla las figuras de la etapa 1 (`fig6*`, `fig7*`), que muestran los mismos LSP con las mismas etiquetas; los `.pcap` de la verificación están en el repo por si hacen falta capturas nuevas. La verificación de STP que también corrió Andrés el 30 nov (6 de 6) no se sube: queda la de Emilio (T1.2). |
+| 2026-12-02 | Andrés (con agente) | Se corrige el enlace a la propuesta en PLAN.md y CLAUDE.md (se movió a `indicaciones/`). Para la revisión de T1.4: `stp.py` cita `.claude/plan.md, sección 3.1`, que no está en el repo. |
