@@ -13,6 +13,8 @@ Herramienta en Python y Mininet que compara STP (conmutación de capa 2 con Open
 | Medición | Los dos flujos iperf3 a la vez y ping bajo carga, 5 repeticiones por escenario, con los resultados en JSON | En revisión |
 | Dashboard | Streamlit y Plotly sobre los JSON de `resultados/` | Pendiente |
 
+Las tareas pendientes, sus responsables y fechas están en [PLAN.md](PLAN.md).
+
 ## Topología base
 
 ```

@@ -1,0 +1,178 @@
+# Plan del proyecto STP vs MPLS
+
+Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cuándo está lista. Sale de la [propuesta v2](Propuesta%20de%20Proyecto%20de%20Redes%20STP%20vs%20MPLS.md) (ya ajustada al feedback del profesor), de las instrucciones del proyecto y del estado real del repositorio.
+
+**Última actualización:** 2026-12-01 · Emilio
+
+## Fechas
+
+| Hito | Fecha |
+|---|---|
+| Tercer parcial | Mar 1 dic |
+| Congelar el código | Mié 2 dic, 18:00 |
+| **Entrega** (código, resultados e informe) | **Mié 2 dic, en la noche** (hora exacta en D2L: por confirmar) |
+| Presentación final | Semana del 7 dic (día exacto por confirmar) |
+
+**Enfoque:** hasta la entrega, que todo quede bien hecho y rápido, para terminar con una revisión completa del código. Después de entregar, estudiamos los detalles y preparamos la defensa.
+
+## Reglas para personas y agentes
+
+1. **Prioridad:** experimentos > informe > dashboard. Si falta tiempo, se recorta el dashboard antes que las mediciones (lo pidió el profesor).
+2. **Cada tarea tiene un responsable y un revisor.** El revisor debe entender el código línea por línea. Las instrucciones del profesor dicen que si no podemos explicar cualquier parte del proyecto, la nota es nula.
+3. **Marcar `[x]` solo con evidencia:** un archivo, una salida o un commit. Formato al cerrar:
+   `- [x] **T1.3** … — ✅ 2026-12-02 · Emilio · evidencia: resultados/tormenta/tabla.txt`
+4. **Bloqueos:** agregar al final de la línea `⚠️ BLOQUEADO: <motivo>` y anotarlo en la bitácora.
+5. **Cada cambio de estado lleva una línea en la [bitácora](#bitácora).**
+6. **Responsables, fechas y alcance** los deciden Emilio y Andrés. Un agente no los cambia: anota su propuesta en [Pendientes de decisión](#pendientes-de-decisión).
+7. Al terminar una fase, actualizar la tabla de estado del [README](README.md).
+
+## Estado por fase
+
+| Fase | Responsable | Revisa | Estado |
+|---|---|---|---|
+| [0. Etapa 1: validar Mininet y MPLS](#fase-0--etapa-1-validar-mininet-y-mpls) | Ambos | — | ✅ Completa |
+| [1. STP](#fase-1--escenario-stp) | Emilio | Andrés | 🟡 Código listo; faltan evidencia, tormenta y revisión |
+| [2. MPLS](#fase-2--escenario-mpls) | Andrés | Emilio | 🟡 Código listo; faltan evidencia y revisión |
+| [3. Medición](#fase-3--medición) | Andrés | Emilio | 🟡 Código listo y pruebas del dominio pasan; faltan las corridas |
+| [4. Dashboard](#fase-4--dashboard) | Emilio | Andrés | ⬜ Pendiente |
+| [5. Revisión final, informe y entrega](#fase-5--revisión-final-informe-y-entrega-mié-2-dic) | Ambos | — | ⬜ Pendiente |
+| [6. Defensa](#fase-6--preparar-la-defensa-después-de-la-entrega) | Ambos | — | ⬜ Después de la entrega |
+
+**Ruta crítica:** corridas de verificación (T1.2, T2.2) → corrida final (T3.4) → dashboard con datos reales (T4.4) y sección de resultados del informe (T5.4) → revisión final (T5.6) → entrega (T5.9).
+
+## Requisitos del profesor
+
+Para la revisión final (T5.6): cada requisito apunta a la tarea que lo cumple.
+
+| Requisito | Origen | Tareas |
+|---|---|---|
+| Propuesta aprobada antes de presentar | Instrucciones | ✅ Propuesta v2 aprobada |
+| Comprobar un camino, inserción y eliminación de etiquetas, los dos LSP y los parámetros MPLS del kernel | Feedback | ✅ Fase 0 |
+| Priorizar los experimentos sobre la interfaz | Feedback | Regla 1; el dashboard solo lee JSON |
+| Tormenta de broadcast solo dentro de la emulación | Propuesta v2 | T1.3 |
+| Mismo tráfico y mismas condiciones en los dos escenarios | Propuesta v2 | T3.4 |
+| Al menos 5 repeticiones por escenario, con promedio y variación | Feedback | T3.4, T3.5 |
+| Capturas que muestren el camino y las etiquetas de cada flujo | Feedback | T1.2, T2.2 |
+| Conclusiones limitadas al montaje evaluado | Feedback | T5.4 |
+| Los dos pueden explicar cualquier parte del proyecto | Instrucciones | Revisiones cruzadas (T1.4, T2.3, T3.6, T4.5) y fase 6 |
+| El código hecho con IA se revisa y se entiende antes de integrarlo | Propuesta v2 | Revisiones cruzadas y T5.6 |
+
+---
+
+## Fase 0 — Etapa 1: validar Mininet y MPLS
+
+- [x] **T0.1** VM con Ubuntu 24.04, Mininet y Open vSwitch en los dos equipos — ✅ 21 nov · ambos · evidencia: tabla de corridas del README
+- [x] **T0.2** `validar_mpls.py` 17 de 17 en el equipo de Emilio — ✅ 21 nov · Emilio · evidencia: `etapa1/resultados/`, `etapa1/capturas/`
+- [x] **T0.3** `validar_mpls.py` 17 de 17 en el equipo de Andrés — ✅ 18 oct y 21 nov · Andrés · evidencia: `etapa1/corrida_andres/`
+- [x] **T0.4** Figuras de Wireshark para el informe — ✅ Andrés · evidencia: `etapa1/corrida_andres/figuras/`
+- [x] **T0.5** Contrato común: `topologia.py`, `domain/modelos.py` (esquema JSON) y `escenarios/base.py` — ✅ 30 nov · juntos · evidencia: commit 85dbce3
+
+## Fase 1 — Escenario STP
+
+Responsable: **Emilio** · Revisa: **Andrés**
+
+- [x] **T1.1** `escenarios/stp.py`, `ovs_stp.py` y `verificar_stp.py` (pruebas S1–S6) — ✅ 30 nov · Emilio · evidencia: commit 85dbce3
+- [ ] **T1.2** Correr `sudo python3 -m experimentos.verificar_stp` en la VM y guardar la evidencia para el informe — **para mar 1, noche**
+  - Listo cuando: S1–S6 pasan, `resultados/stp/verificacion/` está en el repo y hay una captura de pantalla de `ovs-appctl stp/show` con la raíz s1 y el puerto bloqueado s4-eth2.
+- [ ] **T1.3** Demo de la tormenta de broadcast: `experimentos/tormenta_broadcast.py` (usa `stp_activo=False` de `stp.py`) — **para mar 1, noche**
+  - Listo cuando: sin STP, un `arping` hace crecer los contadores durante 5 s; con STP, el mismo `arping` los deja estables; el script termina solo (`timeout` y `net.stop()`) y guarda una tabla de contadores antes y después.
+- [ ] **T1.4** Andrés revisa `stp.py`, `ovs_stp.py`, `verificar_stp.py` y la tormenta, y anota sus dudas aquí abajo o en la bitácora — **para mié 2, mediodía**
+
+## Fase 2 — Escenario MPLS
+
+Responsable: **Andrés** · Revisa: **Emilio**
+
+- [x] **T2.1** `escenarios/mpls.py` y `verificar_mpls.py` (pruebas M1–M8), pasados de la etapa 1 — ✅ 30 nov · Andrés · evidencia: commit 350bfca
+- [ ] **T2.2** Correr `sudo python3 -m experimentos.verificar_mpls` en la VM y guardar la evidencia — **para mar 1, noche**
+  - Listo cuando: M1–M8 pasan, los dos flujos TCP juntos superan 15 Mbps y `resultados/mpls/verificacion/` (con los `.pcap` por flujo) está en el repo. Capturas de pantalla de Wireshark con las etiquetas de cada LSP.
+- [ ] **T2.3** Emilio revisa `mpls.py` y `verificar_mpls.py` — **para mié 2, mediodía**
+
+## Fase 3 — Medición
+
+Responsable: **Andrés** · Revisa: **Emilio**
+
+- [x] **T3.1** `medicion.py`, `correr.py`, `domain/estadistica.py`, `domain/parseo.py` y `resultados.py` — ✅ 30 nov · Andrés · evidencia: commit 350bfca
+- [x] **T3.2** Pruebas del dominio sin la VM (`python -m unittest discover -s tests -v`) — ✅ 2026-12-01 · Emilio · evidencia: 19 de 19 pasan en Windows
+- [ ] **T3.3** Corrida de prueba: `sudo python3 -m experimentos.correr --repeticiones 1 --duracion 10` — **para mar 1, noche**
+  - Listo cuando: termina sin errores y escribe un JSON por escenario con los dos flujos y el RTT.
+- [ ] **T3.4** Corrida final: `sudo python3 -m experimentos.correr` (5 repeticiones de 30 s por escenario, intercaladas, unos 10 min) — **para mar 1, noche** (a más tardar mié 2 en la mañana)
+  - Listo cuando: `resultados/stp/rep_01…05.json`, `resultados/mpls/rep_01…05.json`, `resultados/resumen.json` y `bitacora_correr.txt` están en el repo.
+- [ ] **T3.5** Comprobar que los resultados tengan sentido antes de usarlos — Andrés, con Emilio
+  - Listo cuando: la suma en STP se acerca a 10 Mbps, en MPLS a 20 Mbps y el CV es bajo. Si no, se investiga y se anota la causa antes de seguir; no se ajustan los números.
+- [ ] **T3.6** Emilio revisa `medicion.py`, `correr.py` y `domain/` — **para mié 2, mediodía**
+
+## Fase 4 — Dashboard
+
+Responsable: **Emilio** · Revisa: **Andrés** · Corre en Windows, sin Mininet.
+
+- [ ] **T4.1** `dashboard/app.py` en Streamlit y Plotly que lee los resultados con `infrastructure/resultados.py`, y `requirements.txt` del dashboard — **para mar 1, noche**
+- [ ] **T4.2** `dashboard/datos_falsos.py` que genera JSON con el mismo esquema, para avanzar sin esperar la corrida final — **para mar 1, noche**
+- [ ] **T4.3** Vistas — **para mié 2, mediodía**
+  - Comparación: barras por flujo y escenario, media ± desviación, líneas de referencia en 10 y 20 Mbps.
+  - Estabilidad: puntos por repetición.
+  - Latencia: boxplot del RTT de `ping` por escenario.
+  - Contexto: el camino activo de STP frente a los dos LSP.
+- [ ] **T4.4** Funciona con los JSON reales de T3.4 sin cambiar el código — **para mié 2, mediodía**
+- [ ] **T4.5** Andrés revisa el dashboard — **para mié 2, 16:00**
+- [ ] **T4.6** Capturas de pantalla del dashboard para el informe — Emilio — **para mié 2, 16:00**
+
+## Fase 5 — Revisión final, informe y entrega (mié 2 dic)
+
+- [ ] **T5.1** Decidir el formato y el lugar del informe (ver [Pendientes de decisión](#pendientes-de-decisión)) — juntos — **lo antes posible**
+- [ ] **T5.2** Informe, parte de Emilio — **para mié 2, tarde**
+  - Introducción y problema: por qué STP deja un camino ocioso.
+  - Escenario STP: topología, una sola subred, raíz forzada en s1, puerto bloqueado, tiempo de convergencia.
+  - Tormenta de broadcast: tabla de contadores de T1.3.
+  - Visualización: el dashboard y qué muestra cada vista.
+- [ ] **T5.3** Informe, parte de Andrés — **para mié 2, tarde**
+  - Etapa 1: decisiones y figuras (T0.4).
+  - Escenario MPLS: LSP, etiquetas, sysctl, MTU 1600 y respuestas por IP a través de R2.
+  - Diferencias con la propuesta v2: etiquetas 100→101 y 200→201 en lugar de los valores de ejemplo de la propuesta.
+  - Metodología de medición: dos flujos `iperf3` simultáneos, `ping` bajo carga, repeticiones intercaladas y red armada desde cero en cada repetición.
+- [ ] **T5.4** Resultados y conclusiones — Andrés redacta, Emilio revisa — **para mié 2, tarde**
+  - Tabla de media, desviación y CV por escenario, gráficos del dashboard y comparación con la hipótesis (10 frente a 20 Mbps).
+  - Conclusiones limitadas a este montaje: rendimiento sí, calidad de servicio en general no.
+  - Trabajo futuro: tiempo de recuperación ante fallas (STP, RSTP y LSP de respaldo), PVST/MSTP y herramienta extendida.
+- [ ] **T5.5** Actualizar el README: estado final, cómo correr todo de principio a fin y cómo abrir el dashboard — Emilio — **para mié 2, 17:00**
+- [ ] **T5.6** Revisión final de código, juntos — **mié 2, antes de las 18:00**
+  - Desde un `git clone` limpio en la VM: pruebas del dominio, `verificar_stp`, `verificar_mpls` y `correr --repeticiones 1 --duracion 10`.
+  - Recorrer la tabla de [requisitos del profesor](#requisitos-del-profesor).
+  - Sin código muerto, rutas fijas ni archivos de root.
+- [ ] **T5.7** Congelar el código: desde aquí solo informe — **mié 2, 18:00**
+- [ ] **T5.8** Releer el informe completo y exportarlo a PDF — juntos — **mié 2, noche**
+- [ ] **T5.9** Subir la entrega a D2L con el enlace al repositorio — Emilio — **mié 2, noche**
+
+## Fase 6 — Preparar la defensa (después de la entrega)
+
+Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
+
+- [ ] **T6.1** Confirmar con el profesor el día, la duración y si pide diapositivas o demo en vivo — Emilio — **jue 3 dic**
+- [ ] **T6.2** Explicación cruzada: Emilio explica MPLS y la medición; Andrés explica STP, la tormenta y el dashboard — juntos
+- [ ] **T6.3** Responder sin apuntes las preguntas de defensa — juntos
+  - ¿Por qué STP bloquea un puerto y cómo decide cuál? ¿Quién es la raíz y por qué la forzamos?
+  - ¿Por qué STP tarda unos 30 s en converger?
+  - ¿Por qué un solo broadcast tumba la red sin STP?
+  - ¿Por qué los dos flujos se reparten 10 Mbps en STP y no en MPLS?
+  - ¿Qué hacen push, swap y pop, y qué pasa con el TTL y el tamaño del paquete?
+  - ¿Para qué sirven `platform_labels` e `input=1`, y qué pasa con `input=0`?
+  - ¿Por qué las respuestas de H2 vuelven por R2 y por qué hace falta `rp_filter=0`?
+  - ¿Qué pasaría si se cae el enlace activo en STP y en MPLS?
+  - ¿Por qué 5 repeticiones intercaladas y qué dice el CV?
+  - ¿Qué no se puede concluir con estos resultados?
+- [ ] **T6.4** Diapositivas, solo si el profesor las pide (T6.1): estructura y diseño Emilio; contenido de MPLS y resultados Andrés
+- [ ] **T6.5** Demo en vivo lista en la VM, con un plan B (capturas o una grabación) si la VM falla — juntos
+- [ ] **T6.6** Ensayo cronometrado, cada uno presentando la parte del otro — juntos
+
+---
+
+## Pendientes de decisión
+
+- **Formato del informe** (Word, Google Docs o Markdown a PDF) y dónde se escribe. Las instrucciones del proyecto no lo especifican.
+- **Hora exacta de entrega** en D2L el mié 2 dic.
+- **Presentación:** día exacto y si se piden diapositivas. Las instrucciones solo dicen que en la presentación final hay que poder explicar cualquier parte; no mencionan diapositivas.
+
+## Bitácora
+
+| Fecha | Quién | Cambio |
+|---|---|---|
+| 2026-12-01 | Emilio (con agente) | Se crea el plan a partir de la propuesta v2, los README y el plan del 29 nov. Estado inicial: fase 0 completa; fases 1–3 con código listo; T3.2 verificado (19 de 19 pruebas del dominio pasan). |
