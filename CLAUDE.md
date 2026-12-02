@@ -14,7 +14,7 @@ Proyecto final de Redes: comparación de STP y MPLS en Mininet. Integrantes: Emi
 
 ## Contexto
 
-- Propuesta aprobada, con el feedback del profesor: [Propuesta de Proyecto de Redes STP vs MPLS.md](Propuesta%20de%20Proyecto%20de%20Redes%20STP%20vs%20MPLS.md).
+- Propuesta aprobada, con el feedback del profesor: [Propuesta de Proyecto de Redes STP vs MPLS.md](indicaciones/Propuesta%20de%20Proyecto%20de%20Redes%20STP%20vs%20MPLS.md).
 - Topología, direcciones y etiquetas: [TOPOLOGIA.md](TOPOLOGIA.md).
 - Cómo correr los experimentos: [experimentos/README.md](experimentos/README.md). Mininet solo corre en la VM de Ubuntu y con `sudo`; desde Windows solo se pueden correr las pruebas del dominio y el dashboard.
 - Arquitectura: `experimentos/domain/` es puro (sin Mininet); `experimentos/infrastructure/` tiene los escenarios, la medición y el acceso a archivos.

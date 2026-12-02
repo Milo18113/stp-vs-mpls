@@ -1,0 +1,64 @@
+{
+  "fecha": "2026-11-30T17:05:48",
+  "duracion_s": 30,
+  "escenarios": {
+    "stp": {
+      "escenario": "stp",
+      "mbps_por_flujo": {
+        "A": {
+          "media": 5.608,
+          "desviacion": 1.946,
+          "cv_pct": 34.7,
+          "n": 5
+        },
+        "B": {
+          "media": 3.876,
+          "desviacion": 1.933,
+          "cv_pct": 49.88,
+          "n": 5
+        }
+      },
+      "suma_mbps": {
+        "media": 9.484,
+        "desviacion": 0.028,
+        "cv_pct": 0.29,
+        "n": 5
+      },
+      "rtt_promedio_ms": {
+        "media": 182.075,
+        "desviacion": 45.621,
+        "cv_pct": 25.06,
+        "n": 5
+      }
+    },
+    "mpls": {
+      "escenario": "mpls",
+      "mbps_por_flujo": {
+        "A": {
+          "media": 9.48,
+          "desviacion": 0.029,
+          "cv_pct": 0.3,
+          "n": 5
+        },
+        "B": {
+          "media": 9.485,
+          "desviacion": 0.03,
+          "cv_pct": 0.32,
+          "n": 5
+        }
+      },
+      "suma_mbps": {
+        "media": 18.965,
+        "desviacion": 0.057,
+        "cv_pct": 0.3,
+        "n": 5
+      },
+      "rtt_promedio_ms": {
+        "media": 778.579,
+        "desviacion": 7.086,
+        "cv_pct": 0.91,
+        "n": 5
+      }
+    }
+  }
+}

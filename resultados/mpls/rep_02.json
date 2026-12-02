@@ -1,0 +1,37 @@
+{
+  "escenario": "mpls",
+  "numero": 2,
+  "fecha": "2026-11-30T16:59:57",
+  "duracion_s": 30,
+  "flujos": [
+    {
+      "flujo": "A",
+      "ip_destino": "10.0.2.11",
+      "mbps_recibidos": 9.507,
+      "retransmisiones": 321
+    },
+    {
+      "flujo": "B",
+      "ip_destino": "10.0.2.12",
+      "mbps_recibidos": 9.505,
+      "retransmisiones": 330
+    }
+  ],
+  "latencia": {
+    "rtt_min_ms": 124.421,
+    "rtt_promedio_ms": 781.371,
+    "rtt_max_ms": 1217.337,
+    "rtt_desviacion_ms": 346.804,
+    "perdida_pct": 5.18518
+  },
+  "metadatos": {
+    "mtu_nucleo": 1600,
+    "lsp": [
+      "A: 10.0.2.11 por r2 (100 -> 101)",
+      "B: 10.0.2.12 por r3 (200 -> 201)"
+    ],
+    "mb_por_r2": 40.197,
+    "mb_por_r3": 40.214
+  },
+  "suma_mbps": 19.012
+}
