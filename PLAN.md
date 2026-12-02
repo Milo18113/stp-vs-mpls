@@ -31,7 +31,7 @@ Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cu
 | Fase | Responsable | Revisa | Estado |
 |---|---|---|---|
 | [0. Etapa 1: validar Mininet y MPLS](#fase-0--etapa-1-validar-mininet-y-mpls) | Ambos | — | ✅ Completa |
-| [1. STP](#fase-1--escenario-stp) | Emilio | Andrés | 🟡 Código listo; faltan evidencia, tormenta y revisión |
+| [1. STP](#fase-1--escenario-stp) | Emilio | Andrés | 🟡 Código y verificación listos (6 de 6); faltan tormenta y revisión |
 | [2. MPLS](#fase-2--escenario-mpls) | Andrés | Emilio | 🟡 Código listo; faltan evidencia y revisión |
 | [3. Medición](#fase-3--medición) | Andrés | Emilio | 🟡 Código listo y pruebas del dominio pasan; faltan las corridas |
 | [4. Dashboard](#fase-4--dashboard) | Emilio | Andrés | ⬜ Pendiente |
@@ -72,8 +72,9 @@ Para la revisión final (T5.6): cada requisito apunta a la tarea que lo cumple.
 Responsable: **Emilio** · Revisa: **Andrés**
 
 - [x] **T1.1** `escenarios/stp.py`, `ovs_stp.py` y `verificar_stp.py` (pruebas S1–S6) — ✅ 30 nov · Emilio · evidencia: commit 85dbce3
-- [ ] **T1.2** Correr `sudo python3 -m experimentos.verificar_stp` en la VM y guardar la evidencia para el informe — **para mar 1, noche**
+- [x] **T1.2** Correr `sudo python3 -m experimentos.verificar_stp` en la VM y guardar la evidencia para el informe — ✅ 2026-12-01 · Emilio · evidencia: `resultados/stp/verificacion/` (commit a9c240f) y `capturas_pantalla/stp_show_s1…s4.png`
   - Listo cuando: S1–S6 pasan, `resultados/stp/verificacion/` está en el repo y hay una captura de pantalla de `ovs-appctl stp/show` con la raíz s1 y el puerto bloqueado s4-eth2.
+  - Resultado: 6 de 6. Convergió en 31,3 s; raíz s1 (prioridad 4096); único puerto bloqueado s4-eth2 (alternate); ping a .11 y .12 sin pérdida; 40 paquetes ICMP por s2 y 0 por s3.
 - [ ] **T1.3** Demo de la tormenta de broadcast: `experimentos/tormenta_broadcast.py` (usa `stp_activo=False` de `stp.py`) — **para mar 1, noche**
   - Listo cuando: sin STP, un `arping` hace crecer los contadores durante 5 s; con STP, el mismo `arping` los deja estables; el script termina solo (`timeout` y `net.stop()`) y guarda una tabla de contadores antes y después.
 - [ ] **T1.4** Andrés revisa `stp.py`, `ovs_stp.py`, `verificar_stp.py` y la tormenta, y anota sus dudas aquí abajo o en la bitácora — **para mié 2, mediodía**
@@ -176,3 +177,4 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 | Fecha | Quién | Cambio |
 |---|---|---|
 | 2026-12-01 | Emilio (con agente) | Se crea el plan a partir de la propuesta v2, los README y el plan del 29 nov. Estado inicial: fase 0 completa; fases 1–3 con código listo; T3.2 verificado (19 de 19 pruebas del dominio pasan). |
+| 2026-12-01 | Emilio (con agente) | T1.2 completa: `verificar_stp` 6 de 6 en la VM, evidencia en `resultados/stp/verificacion/` y capturas de `ovs-appctl stp/show` de s1 a s4. |
