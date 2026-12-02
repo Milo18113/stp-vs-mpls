@@ -2,7 +2,7 @@
 
 Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cuándo está lista. Sale de la [propuesta v2](indicaciones/Propuesta%20de%20Proyecto%20de%20Redes%20STP%20vs%20MPLS.md) (ya ajustada al feedback del profesor), de las instrucciones del proyecto y del estado real del repositorio.
 
-**Última actualización:** 2026-12-02 · Andrés (con agente)
+**Última actualización:** 2026-12-02 16:55 · Emilio (con agente)
 
 ## Fechas
 
@@ -31,10 +31,10 @@ Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cu
 | Fase | Responsable | Revisa | Estado |
 |---|---|---|---|
 | [0. Etapa 1: validar Mininet y MPLS](#fase-0--etapa-1-validar-mininet-y-mpls) | Ambos | — | ✅ Completa |
-| [1. STP](#fase-1--escenario-stp) | Emilio | Andrés | 🟡 Código y verificación listos (6 de 6); faltan tormenta y revisión |
+| [1. STP](#fase-1--escenario-stp) | Emilio | Andrés | 🟡 Código y verificación listos (6 de 6); tormenta escrita pero sin resultados en el repo; falta revisión |
 | [2. MPLS](#fase-2--escenario-mpls) | Andrés | Emilio | 🟡 Código y verificación listos (8 de 8); falta revisión |
 | [3. Medición](#fase-3--medición) | Andrés | Emilio | 🟡 Corrida final lista (STP 9,48 Mbps, MPLS 18,96 Mbps); falta revisión |
-| [4. Dashboard](#fase-4--dashboard) | Emilio | Andrés | ⬜ Pendiente |
+| [4. Dashboard](#fase-4--dashboard) | Emilio | Andrés | 🟡 `app.py` listo, probado con los JSON reales y con capturas (T4.6); falta la revisión de Andrés |
 | [5. Revisión final, informe y entrega](#fase-5--revisión-final-informe-y-entrega-mié-2-dic) | Ambos | — | ⬜ Pendiente |
 | [6. Defensa](#fase-6--preparar-la-defensa-después-de-la-entrega) | Ambos | — | ⬜ Después de la entrega |
 
@@ -77,6 +77,7 @@ Responsable: **Emilio** · Revisa: **Andrés**
   - Resultado: 6 de 6. Convergió en 31,3 s; raíz s1 (prioridad 4096); único puerto bloqueado s4-eth2 (alternate); ping a .11 y .12 sin pérdida; 40 paquetes ICMP por s2 y 0 por s3.
 - [ ] **T1.3** Demo de la tormenta de broadcast: `experimentos/tormenta_broadcast.py` (usa `stp_activo=False` de `stp.py`) — **para mar 1, noche**
   - Listo cuando: sin STP, un `arping` hace crecer los contadores durante 5 s; con STP, el mismo `arping` los deja estables; el script termina solo (`timeout` y `net.stop()`) y guarda una tabla de contadores antes y después.
+  - Avance (Andrés, con agente, 2 dic): script en master (commit 2ceb06b, PR #4), probado solo en la nube con OVS en espacio de usuario (sin STP 351 423 paquetes en 5 s; con STP 17). En la VM, sin STP la tormenta empezó antes del `arping` (249 820 paquetes en los 2 s previos). El ajuste que captura qué trama da vueltas está en la rama `tormenta-broadcast` (commit 8666f06), **sin fusionar a master**. Falta: fusionar 8666f06, correr en la VM y subir `resultados/tormenta/` (`tabla.txt`, `resumen.json`, `bitacora.txt`).
 - [ ] **T1.4** Andrés revisa `stp.py`, `ovs_stp.py`, `verificar_stp.py` y la tormenta, y anota sus dudas aquí abajo o en la bitácora — **para mié 2, mediodía**
 
 ## Fase 2 — Escenario MPLS
@@ -111,16 +112,16 @@ Responsable: **Andrés** · Revisa: **Emilio**
 
 Responsable: **Emilio** · Revisa: **Andrés** · Corre en Windows, sin Mininet.
 
-- [ ] **T4.1** `dashboard/app.py` en Streamlit y Plotly que lee los resultados con `infrastructure/resultados.py`, y `requirements.txt` del dashboard — **para mar 1, noche**
-- [ ] **T4.2** `dashboard/datos_falsos.py` que genera JSON con el mismo esquema, para avanzar sin esperar la corrida final — **para mar 1, noche**
-- [ ] **T4.3** Vistas — **para mié 2, mediodía**
+- [x] **T4.1** `dashboard/app.py` en Streamlit y Plotly que lee los resultados con `infrastructure/resultados.py`, y `requirements.txt` del dashboard — ✅ 2026-12-02 · Andrés (con agente) · evidencia: commit d6627d8 (PR #5)
+- [ ] **T4.2** `dashboard/datos_falsos.py` que genera JSON con el mismo esquema, para avanzar sin esperar la corrida final — **para mar 1, noche** — no se hizo; ya hay datos reales (ver [Pendientes de decisión](#pendientes-de-decisión))
+- [x] **T4.3** Vistas — ✅ 2026-12-02 · Andrés (con agente) · evidencia: commit d6627d8; pestañas Comparación, Estabilidad, Latencia, Contexto y Datos, más las cifras de cada escenario arriba
   - Comparación: barras por flujo y escenario, media ± desviación, líneas de referencia en 10 y 20 Mbps.
   - Estabilidad: puntos por repetición.
   - Latencia: boxplot del RTT de `ping` por escenario.
   - Contexto: el camino activo de STP frente a los dos LSP.
-- [ ] **T4.4** Funciona con los JSON reales de T3.4 sin cambiar el código — **para mié 2, mediodía**
+- [x] **T4.4** Funciona con los JSON reales de T3.4 sin cambiar el código — ✅ 2026-12-02 · Emilio (con agente) · evidencia: `AppTest` de Streamlit sobre `dashboard/app.py` en Windows con los 10 JSON de `resultados/`: 0 excepciones y las 5 pestañas renderizan
 - [ ] **T4.5** Andrés revisa el dashboard — **para mié 2, 16:00**
-- [ ] **T4.6** Capturas de pantalla del dashboard para el informe — Emilio — **para mié 2, 16:00**
+- [x] **T4.6** Capturas de pantalla del dashboard para el informe — Emilio — ✅ 2026-12-02 · Emilio (con agente) · evidencia: `dashboard/capturas/1_comparacion.png` … `5_datos.png` (una por pestaña, Chrome headless a 2x con los 10 JSON reales)
 
 ## Fase 5 — Revisión final, informe y entrega (mié 2 dic)
 
@@ -130,6 +131,7 @@ Responsable: **Emilio** · Revisa: **Andrés** · Corre en Windows, sin Mininet.
   - Escenario STP: topología, una sola subred, raíz forzada en s1, puerto bloqueado, tiempo de convergencia.
   - Tormenta de broadcast: tabla de contadores de T1.3.
   - Visualización: el dashboard y qué muestra cada vista.
+  - Avance (Emilio, con agente, 2 dic): borrador completo en [docs/informe/parte_emilio.md](docs/informe/parte_emilio.md), con las cifras verificadas contra `resultados/`. Falta la tabla de la tormenta (**[PENDIENTE T1.3]**, depende de la VM), la relectura de Emilio y pasarlo al formato final (T5.1). Emilio debe leerlo y entenderlo antes de darlo por suyo.
 - [ ] **T5.3** Informe, parte de Andrés — **para mié 2, tarde**
   - Etapa 1: decisiones y figuras (T0.4).
   - Escenario MPLS: LSP, etiquetas, sysctl, MTU 1600 y respuestas por IP a través de R2.
@@ -140,6 +142,7 @@ Responsable: **Emilio** · Revisa: **Andrés** · Corre en Windows, sin Mininet.
   - Conclusiones limitadas a este montaje: rendimiento sí, calidad de servicio en general no.
   - Trabajo futuro: tiempo de recuperación ante fallas (STP, RSTP y LSP de respaldo), PVST/MSTP y herramienta extendida.
 - [ ] **T5.5** Actualizar el README: estado final, cómo correr todo de principio a fin y cómo abrir el dashboard — Emilio — **para mié 2, 17:00**
+  - Avance (Emilio, con agente, 2 dic): tabla de estado actualizada, sección «Cómo abrir el dashboard» y estructura con `resultados/` y `dashboard/`. Falta: volver a actualizar la tabla de estado cuando se corra la tormenta en la VM (T1.3) y terminen las revisiones.
 - [ ] **T5.6** Revisión final de código, juntos — **mié 2, antes de las 18:00**
   - Desde un `git clone` limpio en la VM: pruebas del dominio, `verificar_stp`, `verificar_mpls` y `correr --repeticiones 1 --duracion 10`.
   - Recorrer la tabla de [requisitos del profesor](#requisitos-del-profesor).
@@ -175,6 +178,8 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 
 - **Formato del informe** (Word, Google Docs o Markdown a PDF) y dónde se escribe. Las instrucciones del proyecto no lo especifican.
 - **Hora exacta de entrega** en D2L el mié 2 dic.
+- **Resultados de la tormenta después del congelamiento:** si la corrida de T1.3 en la VM termina después de las 18:00, `resultados/tormenta/` son datos, no código. Propuesta (Emilio, con agente, 2 dic): permitir que entren después de T5.7 siempre que `tormenta_broadcast.py` no cambie.
+- **T4.2 (`datos_falsos.py`)**: servía para avanzar sin la corrida final, que ya está en el repo, y el dashboard se hizo directo con los datos reales. Propuesta (Emilio, con agente, 2 dic): sacarla del alcance.
 - **Presentación:** día exacto y si se piden diapositivas. Las instrucciones solo dicen que en la presentación final hay que poder explicar cualquier parte; no mencionan diapositivas.
   - Propuesta (Andrés, con agente, 2 dic): la rúbrica, criterio 1a, evalúa «el uso de alguna herramienta TIC como PowerPoint» en la presentación, así que conviene preparar diapositivas aunque el profesor no las pida explícitamente.
 
@@ -186,3 +191,5 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 | 2026-12-01 | Emilio (con agente) | T1.2 completa: `verificar_stp` 6 de 6 en la VM, evidencia en `resultados/stp/verificacion/` y capturas de `ovs-appctl stp/show` de s1 a s4. |
 | 2026-12-02 | Andrés (con agente) | T2.2, T3.3, T3.4 y T3.5 completas con las corridas del 30 nov en la VM de Andrés (Ubuntu 24.04.5, kernel 7.0.0-38, VMware): `verificar_mpls` 8 de 8 y medición final con STP 9,48 Mbps y MPLS 18,96 Mbps. Para T2.2 se usan como capturas de pantalla las figuras de la etapa 1 (`fig6*`, `fig7*`), que muestran los mismos LSP con las mismas etiquetas; los `.pcap` de la verificación están en el repo por si hacen falta capturas nuevas. La verificación de STP que también corrió Andrés el 30 nov (6 de 6) no se sube: queda la de Emilio (T1.2). |
 | 2026-12-02 | Andrés (con agente) | Se corrige el enlace a la propuesta en PLAN.md y CLAUDE.md (se movió a `indicaciones/`). Para la revisión de T1.4: `stp.py` cita `.claude/plan.md, sección 3.1`, que no está en el repo. |
+| 2026-12-02 | Emilio (con agente) | Se registra lo que avanzó Andrés (con agente) en tareas de Emilio: T4.1 y T4.3 completas (dashboard, PR #5); T1.3 con el script en master (PR #4) pero sin resultados de la VM en el repo, y con un ajuste sin fusionar en la rama `tormenta-broadcast` (8666f06). T4.4 verificada en Windows con `AppTest` de Streamlit (0 excepciones con los JSON reales). Pruebas del dominio: 20 de 20 (ahora incluyen `paquetes_enviados`). T4.2 no se hizo: propuesta en Pendientes de decisión. |
+| 2026-12-02 | Emilio (con agente) | T4.6 completa (`dashboard/capturas/`). T5.5 con avance (README). El ajuste de la tormenta (8666f06) se aplicó en el árbol de trabajo de Emilio, sin commit. Se escribe [docs/handoff_vm.md](docs/handoff_vm.md) con lo que solo se puede hacer en la VM: correr T1.3 y la revisión final desde un clon limpio (T5.6). Pasada de T5.6 en Windows: `ruff` limpio, sin rutas fijas, 20 de 20 pruebas; pendiente: `stp.py` cita `.claude/plan.md`, que no está en el repo. Borrador de la parte de Emilio del informe (T5.2) en `docs/informe/parte_emilio.md`. |

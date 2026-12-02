@@ -9,9 +9,9 @@ Herramienta en Python y Mininet que compara STP (conmutación de capa 2 con Open
 | Parte | Qué incluye | Estado |
 |---|---|---|
 | [Etapa 1](etapa1/) | Validar Mininet y MPLS: un camino IP, inserción, intercambio y eliminación de etiquetas, y los dos LSP | Completa: 17 de 17 pruebas en las máquinas de los dos |
-| [Escenarios](experimentos/) | Contrato común (`experimentos/topologia.py` y `experimentos/domain/modelos.py`), escenario STP con Open vSwitch y escenario MPLS, cada uno con su verificación | STP completo; MPLS en revisión |
-| Medición | Los dos flujos iperf3 a la vez y ping bajo carga, 5 repeticiones por escenario, con los resultados en JSON | En revisión |
-| Dashboard | Streamlit y Plotly sobre los JSON de `resultados/` | Pendiente |
+| [Escenarios](experimentos/) | Contrato común (`experimentos/topologia.py` y `experimentos/domain/modelos.py`), escenario STP con Open vSwitch y escenario MPLS, cada uno con su verificación | STP: 6 de 6 (falta correr la demo de la tormenta en la VM); MPLS: 8 de 8, en revisión |
+| Medición | Los dos flujos iperf3 a la vez y ping bajo carga, 5 repeticiones por escenario, con los resultados en JSON | Corrida final hecha (STP 9,48 Mbps, MPLS 18,96 Mbps); en revisión |
+| [Dashboard](dashboard/) | Streamlit y Plotly sobre los JSON de `resultados/` | Listo; falta la revisión |
 
 Las tareas pendientes, sus responsables y fechas están en [PLAN.md](PLAN.md).
 
@@ -57,6 +57,17 @@ La guía paso a paso, con la instalación de la VM y los problemas frecuentes, e
 
 Los escenarios STP y MPLS, sus verificaciones y la medición se corren desde la raíz del repositorio; el orden está en [experimentos/README.md](experimentos/README.md).
 
+## Cómo abrir el dashboard
+
+El dashboard solo lee los JSON de `resultados/`, así que no necesita Mininet y corre en Windows, Linux o macOS. Desde la raíz del repositorio:
+
+```bash
+pip install -r dashboard/requirements.txt
+streamlit run dashboard/app.py
+```
+
+Se abre en `http://localhost:8501`. Las capturas de cada pestaña, con los resultados de la corrida final, están en [`dashboard/capturas/`](dashboard/capturas/).
+
 ## Estructura
 
 ```
@@ -73,6 +84,8 @@ stp-vs-mpls/
 │   ├── capturas_pantalla/     corrida de Emilio: capturas de Wireshark
 │   └── corrida_andres/        corrida de Andrés: salidas, .pcap y las figuras del informe
 ├── experimentos/              escenarios STP y MPLS, verificaciones y medición
+├── resultados/                JSON de la medición, verificaciones y tormenta (ver experimentos/README.md)
+├── dashboard/                 app de Streamlit y capturas de pantalla
 └── tests/                     pruebas del dominio, sin Mininet
 ```
 
