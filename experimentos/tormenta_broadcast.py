@@ -17,10 +17,13 @@ Uso (desde la raíz del repo, en la VM):
 Todo pasa dentro de Mininet: switches y enlaces virtuales, sin la red física de
 la VM. La red sin STP se destruye a los 5 s, y eso corta la tormenta.
 
-IPv6: al levantar sus interfaces, los hosts envían mensajes IPv6 automáticos
-por multicast. Sin STP, esos mensajes desatarían la tormenta antes del arping.
-Para que el único broadcast sea el del arping, el script apaga IPv6 en las
-interfaces nuevas mientras corre y al final devuelve los valores originales.
+Tramas automáticas: al levantar las interfaces, el sistema envía tramas de
+broadcast o multicast por su cuenta. Sin STP, cualquiera de ellas basta para
+desatar la tormenta, incluso antes del arping (pasó en la VM el 2 dic). Para
+reducirlas, el script apaga IPv6 en las interfaces nuevas mientras corre y al
+final devuelve los valores originales. Además, sin STP captura unas tramas en
+s2 durante la tormenta, para mostrar qué es lo que da vueltas, y el resumen
+indica si la tormenta empezó antes del arping.
 
 Deja en resultados/tormenta/: tabla.txt, resumen.json y bitacora.txt.
 """
@@ -29,6 +32,7 @@ import datetime
 import json
 import os
 import shutil
+import subprocess
 import sys
 import time
 from collections.abc import Iterator
@@ -49,6 +53,7 @@ SWITCHES = ('s1', 's2', 's3', 's4')
 IP_INEXISTENTE = '10.0.0.99'   # en la subred de STP, pero nadie la tiene: nadie responde el ARP
 SEGUNDOS_ANTES = 2             # línea base antes del arping
 SEGUNDOS_DESPUES = 5
+TRAMAS_A_CAPTURAR = 10      # durante la tormenta, para ver qué trama da vueltas
 # Umbrales del veredicto (paquetes en los 5 s posteriores al arping). Con STP solo
 # hay BPDU (una cada 2 s por puerto designado) y el ARP, que cruza cada enlace una vez.
 TORMENTA_MINIMA = 10_000
@@ -127,7 +132,21 @@ def enviar_un_broadcast(bitacora: Bitacora, escenario: EscenarioStp) -> None:
     bitacora.ejecutar(escenario.host('h1'), f'arping -c 1 -w 1 -I {intf} {IP_INEXISTENTE}')
 
 
-def probar(bitacora: Bitacora, stp_activo: bool) -> Caso:
+def capturar_tramas(bitacora: Bitacora, escenario: EscenarioStp) -> list[str]:
+    """Unas tramas del enlace s2 → s4: muestran qué es lo que da vueltas en la tormenta."""
+    intf = escenario.interfaz_hacia('s2', 's4')
+    # Los puertos de OVS están en el namespace raíz: tcpdump corre directo, sin nodo.cmd
+    salida = subprocess.run(['timeout', '3', 'tcpdump', '-i', intf, '-nn', '-e',
+                             '-c', str(TRAMAS_A_CAPTURAR)],
+                            capture_output=True, text=True).stdout
+    tramas = [linea for linea in salida.splitlines() if linea.strip()]
+    bitacora.log(f'  Tramas capturadas en {intf} durante la tormenta:')
+    for trama in tramas:
+        bitacora.log(f'    {trama}')
+    return tramas
+
+
+def probar(bitacora: Bitacora, stp_activo: bool) -> tuple[Caso, list[str]]:
     """Arma la red, toma la línea base, envía el broadcast y cuenta durante 5 s."""
     caso = 'con STP' if stp_activo else 'sin STP'
     bitacora.titulo(f'{caso.upper()}: un ARP broadcast desde H1 a {IP_INEXISTENTE}')
@@ -148,6 +167,7 @@ def probar(bitacora: Bitacora, stp_activo: bool) -> Caso:
         for segundo in range(1, SEGUNDOS_DESPUES + 1):
             time.sleep(1)
             muestras.append((segundo, paquetes_por_switch()))
+        tramas = [] if stp_activo else capturar_tramas(bitacora, escenario)
     # Al salir del with la red se destruye, y con ella la tormenta.
 
     resultado = Caso(caso, stp_activo, dict(muestras))
@@ -159,7 +179,7 @@ def probar(bitacora: Bitacora, stp_activo: bool) -> Caso:
     bitacora.log(f'  Paquetes en los {SEGUNDOS_ANTES} s previos: {resultado.paquetes_antes:,} | '
                  f'en los {SEGUNDOS_DESPUES} s después del arping: {despues:,} '
                  f'({despues / SEGUNDOS_DESPUES:,.0f} por segundo)')
-    return resultado
+    return resultado, tramas
 
 
 def escribir_tabla(sin_stp: Caso, con_stp: Caso) -> str:
@@ -179,18 +199,20 @@ def escribir_tabla(sin_stp: Caso, con_stp: Caso) -> str:
 def main() -> None:
     if os.geteuid() != 0:
         sys.exit('Ejecuta con sudo: sudo python3 -m experimentos.tormenta_broadcast')
-    for herramienta in ('ovs-vsctl', 'arping'):
+    paquetes_apt = {'ovs-vsctl': 'openvswitch-switch', 'arping': 'iputils-arping',
+                    'tcpdump': 'tcpdump'}
+    for herramienta, paquete in paquetes_apt.items():
         if not shutil.which(herramienta):
-            sys.exit(f'Falta {herramienta}. Instálalo con: sudo apt install -y '
-                     f"{'iputils-arping' if herramienta == 'arping' else 'openvswitch-switch'}")
+            sys.exit(f'Falta {herramienta}. Instálalo con: sudo apt install -y {paquete}')
 
     setLogLevel('warning')
     DIR_SALIDA.mkdir(parents=True, exist_ok=True)
     with Bitacora(DIR_SALIDA / 'bitacora.txt') as bitacora, ipv6_apagado_en_interfaces_nuevas():
         bitacora.log('Fase 1 - tormenta de broadcast | '
                      f'{datetime.datetime.now():%Y-%m-%d %H:%M:%S}')
-        sin_stp = probar(bitacora, stp_activo=False)
-        con_stp = probar(bitacora, stp_activo=True)
+        sin_stp, tramas = probar(bitacora, stp_activo=False)
+        con_stp, _ = probar(bitacora, stp_activo=True)
+        empezo_antes = sin_stp.paquetes_antes >= TORMENTA_MINIMA / SEGUNDOS_DESPUES
 
         tormenta = sin_stp.paquetes_despues >= TORMENTA_MINIMA
         estable = con_stp.paquetes_despues <= ESTABLE_MAXIMO
@@ -202,12 +224,19 @@ def main() -> None:
                      f' más de {TORMENTA_MINIMA:,} paquetes en {SEGUNDOS_DESPUES} s')
         bitacora.log(f"  [{'PASA ' if estable else 'FALLA'}] Con STP, el mismo broadcast deja los"
                      f' contadores estables (≤ {ESTABLE_MAXIMO} paquetes en {SEGUNDOS_DESPUES} s)')
+        if empezo_antes:
+            bitacora.log(f'  Nota: sin STP la tormenta empezó antes del arping '
+                         f'({sin_stp.paquetes_antes:,} paquetes en los {SEGUNDOS_ANTES} s previos):'
+                         ' la desató una trama automática del sistema al levantar las interfaces.'
+                         ' Las tramas capturadas muestran cuál.')
 
         resumen = {
             'fecha': datetime.datetime.now().isoformat(timespec='seconds'),
             'estimulo': f'arping -c 1 a {IP_INEXISTENTE} desde h1',
             'segundos_despues': SEGUNDOS_DESPUES,
             'casos': [sin_stp.a_dict(), con_stp.a_dict()],
+            'tormenta_empezo_antes_del_arping': empezo_antes,
+            'tramas_durante_la_tormenta': tramas,
             'tormenta_sin_stp': tormenta,
             'estable_con_stp': estable,
         }
