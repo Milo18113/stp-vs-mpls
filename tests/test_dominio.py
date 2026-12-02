@@ -14,7 +14,8 @@ from pathlib import Path
 
 from experimentos.domain.estadistica import estadistica, resumir
 from experimentos.domain.modelos import Latencia, Repeticion, ResultadoFlujo, ResumenEscenario
-from experimentos.domain.parseo import bytes_transmitidos, parsear_iperf3, parsear_ping
+from experimentos.domain.parseo import (bytes_transmitidos, paquetes_enviados, parsear_iperf3,
+                                        parsear_ping)
 from experimentos.infrastructure import resultados
 
 DATOS = Path(__file__).parent / 'datos'
@@ -84,6 +85,12 @@ class ParseoProcNetDev(unittest.TestCase):
     def test_interfaz_inexistente(self) -> None:
         with self.assertRaises(ValueError):
             bytes_transmitidos(leer('proc_net_dev.txt'), 'r9-eth0')
+
+    def test_paquetes_enviados(self) -> None:
+        paquetes = paquetes_enviados(leer('proc_net_dev.txt'))
+        self.assertEqual(set(paquetes), {'lo', 'h1-eth0'})
+        self.assertEqual(paquetes['lo'], 0)
+        self.assertEqual(paquetes['h1-eth0'], 91)
 
 
 class Estadistica(unittest.TestCase):
