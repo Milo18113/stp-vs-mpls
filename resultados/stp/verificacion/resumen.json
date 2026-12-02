@@ -1,0 +1,120 @@
+{
+  "fecha": "2026-12-01T21:59:04",
+  "ovs": "ovs-vsctl (Open vSwitch) 3.3.9",
+  "prioridades": {
+    "s1": 4096,
+    "s2": 8192,
+    "s3": 32768,
+    "s4": 32768
+  },
+  "segundos_convergencia": 31.3,
+  "raiz": "s1",
+  "puertos": [
+    {
+      "switch": "s1",
+      "interfaz": "s1-eth1",
+      "rol": "designated",
+      "estado": "forwarding"
+    },
+    {
+      "switch": "s1",
+      "interfaz": "s1-eth2",
+      "rol": "designated",
+      "estado": "forwarding"
+    },
+    {
+      "switch": "s1",
+      "interfaz": "s1-eth3",
+      "rol": "designated",
+      "estado": "forwarding"
+    },
+    {
+      "switch": "s2",
+      "interfaz": "s2-eth1",
+      "rol": "root",
+      "estado": "forwarding"
+    },
+    {
+      "switch": "s2",
+      "interfaz": "s2-eth2",
+      "rol": "designated",
+      "estado": "forwarding"
+    },
+    {
+      "switch": "s3",
+      "interfaz": "s3-eth1",
+      "rol": "root",
+      "estado": "forwarding"
+    },
+    {
+      "switch": "s3",
+      "interfaz": "s3-eth2",
+      "rol": "designated",
+      "estado": "forwarding"
+    },
+    {
+      "switch": "s4",
+      "interfaz": "s4-eth1",
+      "rol": "root",
+      "estado": "forwarding"
+    },
+    {
+      "switch": "s4",
+      "interfaz": "s4-eth2",
+      "rol": "alternate",
+      "estado": "blocking"
+    },
+    {
+      "switch": "s4",
+      "interfaz": "s4-eth3",
+      "rol": "designated",
+      "estado": "forwarding"
+    }
+  ],
+  "pruebas": [
+    {
+      "id": "S1",
+      "descripcion": "STP converge: ningún puerto en listening ni learning",
+      "esperado": "converge en < 90 s",
+      "ok": true,
+      "detalle": "31.3 s"
+    },
+    {
+      "id": "S2",
+      "descripcion": "La raíz es s1 (prioridad 4096)",
+      "esperado": "s1",
+      "ok": true,
+      "detalle": "raíz: s1"
+    },
+    {
+      "id": "S3",
+      "descripcion": "Un solo puerto bloqueado: s4-eth2 (s4 hacia s3)",
+      "esperado": "s4-eth2",
+      "ok": true,
+      "detalle": "bloqueados: ['s4-eth2']"
+    },
+    {
+      "id": "S4",
+      "descripcion": "H1 alcanza 10.0.0.11 (flujo A)",
+      "esperado": "0 % de pérdida",
+      "ok": true,
+      "detalle": "0 % de pérdida"
+    },
+    {
+      "id": "S5",
+      "descripcion": "H1 alcanza 10.0.0.12 (flujo B)",
+      "esperado": "0 % de pérdida",
+      "ok": true,
+      "detalle": "0 % de pérdida"
+    },
+    {
+      "id": "S6",
+      "descripcion": "Todo el tráfico va por s2 y nada por s3 (un solo camino activo)",
+      "esperado": "ICMP en s2, ninguno en s3",
+      "ok": true,
+      "detalle": "s2: 40 paquetes ICMP, s3: 0"
+    }
+  ],
+  "aprobadas": 6,
+  "total": 6
+}
