@@ -7,6 +7,7 @@ Código de las fases 1 a 3. Todo se corre desde la raíz del repositorio, dentro
 | Paso | Comando | Qué comprueba o produce | Tiempo aprox. |
 |---|---|---|---|
 | 1 | `sudo python3 -m experimentos.verificar_stp` | S1–S6: STP converge, raíz s1, puerto bloqueado s4-eth2 y un solo camino | 1 min |
+| 1b | `sudo python3 -m experimentos.tormenta_broadcast` | Demo de la tormenta de broadcast: un solo ARP sin STP genera más de 10 000 paquetes en 5 s; con STP, los contadores quedan estables | 1 min |
 | 2 | `sudo python3 -m experimentos.verificar_mpls` | M1–M8: los dos LSP con sus etiquetas y los dos flujos TCP a la vez (> 15 Mbps) | 30 s |
 | 3 | `sudo python3 -m experimentos.correr --repeticiones 1 --duracion 10` | Prueba rápida de la medición (una repetición de cada escenario) | 2 min |
 | 4 | `sudo python3 -m experimentos.correr` | La medición final: 5 repeticiones de 30 s por escenario, intercaladas | 10 min |
@@ -34,6 +35,7 @@ resultados/
 ├── resumen.json                     media, desviación muestral y CV por escenario
 ├── bitacora_correr.txt
 ├── stp/verificacion/                salida de verificar_stp.py
+├── tormenta/                        salida de tormenta_broadcast.py (tabla.txt con los contadores)
 └── mpls/verificacion/               salida de verificar_mpls.py (con las capturas .pcap)
 ```
 

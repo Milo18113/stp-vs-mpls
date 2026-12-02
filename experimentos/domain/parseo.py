@@ -79,3 +79,14 @@ def bytes_transmitidos(proc_net_dev: str, interfaz: str) -> int:
         if separador and nombre.strip() == interfaz:
             return int(contadores.split()[8])
     raise ValueError(f'{interfaz} no aparece en /proc/net/dev')
+
+
+def paquetes_enviados(proc_net_dev: str) -> dict[str, int]:
+    """Paquetes que envió cada interfaz según /proc/net/dev (el segundo contador de tx)."""
+    paquetes = {}
+    for linea in proc_net_dev.splitlines():
+        nombre, separador, contadores = linea.partition(':')
+        campos = contadores.split()
+        if separador and len(campos) >= 10 and campos[0].isdigit():
+            paquetes[nombre.strip()] = int(campos[9])
+    return paquetes
