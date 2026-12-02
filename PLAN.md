@@ -2,7 +2,7 @@
 
 Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cuándo está lista. Sale de la [propuesta v2](indicaciones/Propuesta%20de%20Proyecto%20de%20Redes%20STP%20vs%20MPLS.md) (ya ajustada al feedback del profesor), de las instrucciones del proyecto y del estado real del repositorio.
 
-**Última actualización:** 2026-12-02 · Andrés (con agente)
+**Última actualización:** 2026-12-02 17:00 · Andrés (con agente)
 
 ## Fechas
 
@@ -31,10 +31,10 @@ Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cu
 | Fase | Responsable | Revisa | Estado |
 |---|---|---|---|
 | [0. Etapa 1: validar Mininet y MPLS](#fase-0--etapa-1-validar-mininet-y-mpls) | Ambos | — | ✅ Completa |
-| [1. STP](#fase-1--escenario-stp) | Emilio | Andrés | 🟡 Código y verificación listos (6 de 6); faltan tormenta y revisión |
+| [1. STP](#fase-1--escenario-stp) | Emilio | Andrés | 🟡 Código, verificación (6 de 6) y tormenta listos; falta revisión |
 | [2. MPLS](#fase-2--escenario-mpls) | Andrés | Emilio | 🟡 Código y verificación listos (8 de 8); falta revisión |
 | [3. Medición](#fase-3--medición) | Andrés | Emilio | 🟡 Corrida final lista (STP 9,48 Mbps, MPLS 18,96 Mbps); falta revisión |
-| [4. Dashboard](#fase-4--dashboard) | Emilio | Andrés | ⬜ Pendiente |
+| [4. Dashboard](#fase-4--dashboard) | Emilio | Andrés | 🟡 Funciona con los datos reales; faltan revisión y capturas |
 | [5. Revisión final, informe y entrega](#fase-5--revisión-final-informe-y-entrega-mié-2-dic) | Ambos | — | ⬜ Pendiente |
 | [6. Defensa](#fase-6--preparar-la-defensa-después-de-la-entrega) | Ambos | — | ⬜ Después de la entrega |
 
@@ -75,8 +75,10 @@ Responsable: **Emilio** · Revisa: **Andrés**
 - [x] **T1.2** Correr `sudo python3 -m experimentos.verificar_stp` en la VM y guardar la evidencia para el informe — ✅ 2026-12-01 · Emilio · evidencia: `resultados/stp/verificacion/` (commit a9c240f) y `capturas_pantalla/stp_show_s1…s4.png`
   - Listo cuando: S1–S6 pasan, `resultados/stp/verificacion/` está en el repo y hay una captura de pantalla de `ovs-appctl stp/show` con la raíz s1 y el puerto bloqueado s4-eth2.
   - Resultado: 6 de 6. Convergió en 31,3 s; raíz s1 (prioridad 4096); único puerto bloqueado s4-eth2 (alternate); ping a .11 y .12 sin pérdida; 40 paquetes ICMP por s2 y 0 por s3.
-- [ ] **T1.3** Demo de la tormenta de broadcast: `experimentos/tormenta_broadcast.py` (usa `stp_activo=False` de `stp.py`) — **para mar 1, noche**
+- [x] **T1.3** Demo de la tormenta de broadcast: `experimentos/tormenta_broadcast.py` (usa `stp_activo=False` de `stp.py`) — ✅ 2026-12-02 · Andrés (con agente) · evidencia: `resultados/tormenta/` (corrida en la VM de Andrés, 16:51) y commits 2ceb06b y 8666f06
   - Listo cuando: sin STP, un `arping` hace crecer los contadores durante 5 s; con STP, el mismo `arping` los deja estables; el script termina solo (`timeout` y `net.stop()`) y guarda una tabla de contadores antes y después.
+  - Resultado: sin STP, 1 050 153 paquetes en los 5 s posteriores al arping (~210 000 por segundo); con STP, 23 (las BPDU y el ARP). Con STP: raíz s1, s4-eth2 bloqueado, convergencia en 30,7 s.
+  - Resultado no esperado, para el informe (rúbrica 2e): sin STP, la tormenta empezó **antes** del arping (335 605 paquetes en los 2 s previos). La trama que da vueltas es un *Neighbor Advertisement* de IPv6 a todos los nodos (`ff02::1`), que el sistema envía solo al levantar una interfaz. Sin STP, cualquier broadcast o multicast basta para tumbar la red, aunque nadie lo envíe a propósito.
 - [ ] **T1.4** Andrés revisa `stp.py`, `ovs_stp.py`, `verificar_stp.py` y la tormenta, y anota sus dudas aquí abajo o en la bitácora — **para mié 2, mediodía**
 
 ## Fase 2 — Escenario MPLS
@@ -111,14 +113,14 @@ Responsable: **Andrés** · Revisa: **Emilio**
 
 Responsable: **Emilio** · Revisa: **Andrés** · Corre en Windows, sin Mininet.
 
-- [ ] **T4.1** `dashboard/app.py` en Streamlit y Plotly que lee los resultados con `infrastructure/resultados.py`, y `requirements.txt` del dashboard — **para mar 1, noche**
-- [ ] **T4.2** `dashboard/datos_falsos.py` que genera JSON con el mismo esquema, para avanzar sin esperar la corrida final — **para mar 1, noche**
-- [ ] **T4.3** Vistas — **para mié 2, mediodía**
+- [x] **T4.1** `dashboard/app.py` en Streamlit y Plotly que lee los resultados con `infrastructure/resultados.py`, y `requirements.txt` del dashboard — ✅ 2026-12-02 · Andrés (con agente) · evidencia: commit d6627d8 (PR #5)
+- [ ] **T4.2** `dashboard/datos_falsos.py` que genera JSON con el mismo esquema, para avanzar sin esperar la corrida final — **para mar 1, noche** · no se hizo: los datos reales (T3.4) llegaron antes que el dashboard; ver [Pendientes de decisión](#pendientes-de-decisión)
+- [x] **T4.3** Vistas — ✅ 2026-12-02 · Andrés (con agente) · evidencia: pestañas Comparación, Estabilidad, Latencia, Contexto y Datos de `dashboard/app.py`
   - Comparación: barras por flujo y escenario, media ± desviación, líneas de referencia en 10 y 20 Mbps.
   - Estabilidad: puntos por repetición.
   - Latencia: boxplot del RTT de `ping` por escenario.
   - Contexto: el camino activo de STP frente a los dos LSP.
-- [ ] **T4.4** Funciona con los JSON reales de T3.4 sin cambiar el código — **para mié 2, mediodía**
+- [x] **T4.4** Funciona con los JSON reales de T3.4 sin cambiar el código — ✅ 2026-12-02 · Andrés (con agente) · evidencia: con los 10 JSON del PR #3 muestra 9,48 y 18,96 Mbps (2,00 veces), igual que `resultados/resumen.json`; probado con `streamlit.testing` y en el navegador
 - [ ] **T4.5** Andrés revisa el dashboard — **para mié 2, 16:00**
 - [ ] **T4.6** Capturas de pantalla del dashboard para el informe — Emilio — **para mié 2, 16:00**
 
@@ -175,6 +177,7 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 
 - **Formato del informe** (Word, Google Docs o Markdown a PDF) y dónde se escribe. Las instrucciones del proyecto no lo especifican.
 - **Hora exacta de entrega** en D2L el mié 2 dic.
+- **T4.2 (`datos_falsos.py`):** propuesta (Andrés, con agente, 2 dic): darla por no necesaria, porque el dashboard se hizo directamente con los datos reales. Lo deciden Emilio y Andrés.
 - **Presentación:** día exacto y si se piden diapositivas. Las instrucciones solo dicen que en la presentación final hay que poder explicar cualquier parte; no mencionan diapositivas.
   - Propuesta (Andrés, con agente, 2 dic): la rúbrica, criterio 1a, evalúa «el uso de alguna herramienta TIC como PowerPoint» en la presentación, así que conviene preparar diapositivas aunque el profesor no las pida explícitamente.
 
@@ -186,3 +189,5 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 | 2026-12-01 | Emilio (con agente) | T1.2 completa: `verificar_stp` 6 de 6 en la VM, evidencia en `resultados/stp/verificacion/` y capturas de `ovs-appctl stp/show` de s1 a s4. |
 | 2026-12-02 | Andrés (con agente) | T2.2, T3.3, T3.4 y T3.5 completas con las corridas del 30 nov en la VM de Andrés (Ubuntu 24.04.5, kernel 7.0.0-38, VMware): `verificar_mpls` 8 de 8 y medición final con STP 9,48 Mbps y MPLS 18,96 Mbps. Para T2.2 se usan como capturas de pantalla las figuras de la etapa 1 (`fig6*`, `fig7*`), que muestran los mismos LSP con las mismas etiquetas; los `.pcap` de la verificación están en el repo por si hacen falta capturas nuevas. La verificación de STP que también corrió Andrés el 30 nov (6 de 6) no se sube: queda la de Emilio (T1.2). |
 | 2026-12-02 | Andrés (con agente) | Se corrige el enlace a la propuesta en PLAN.md y CLAUDE.md (se movió a `indicaciones/`). Para la revisión de T1.4: `stp.py` cita `.claude/plan.md, sección 3.1`, que no está en el repo. |
+| 2026-12-02 | Andrés (con agente) | T1.3 completa: `tormenta_broadcast.py` (PR #4 y su ajuste) corrido en la VM de Andrés; sin STP 1 050 153 paquetes en 5 s, con STP 23. La tormenta sin STP empezó antes del arping por un *Neighbor Advertisement* de IPv6; queda en el resultado de T1.3. Responsable en el plan: Emilio; el borrador lo hizo Andrés con un agente, a pedido de Andrés, y Emilio lo fusionó (PR #4). |
+| 2026-12-02 | Andrés (con agente) | T4.1, T4.3 y T4.4 completas: dashboard del PR #5, fusionado por Emilio. Responsable en el plan: Emilio; el borrador lo hizo Andrés con un agente. Faltan T4.5 (revisión) y T4.6 (capturas). T4.2 no se hizo: ver Pendientes de decisión. |
