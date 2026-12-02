@@ -1,0 +1,14 @@
+Paquetes enviados por los puertos de s1-s4 (acumulados desde que se creó la red)
+Estímulo en t = 0: un solo ARP broadcast desde H1 a una IP que nadie tiene
+
+ t (s)      sin STP      con STP
+    -2            0          124
+    -1      137,608          129
+    +0      269,021          135   <- arping
+    +1      615,173          146
+    +2      786,623          146
+    +3      955,418          152
+    +4    1,092,368          152
+    +5    1,244,203          158
+
+Paquetes en los 5 s posteriores al arping: sin STP 975,182, con STP 23

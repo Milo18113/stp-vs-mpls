@@ -2,7 +2,7 @@
 
 Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cuándo está lista. Sale de la [propuesta v2](indicaciones/Propuesta%20de%20Proyecto%20de%20Redes%20STP%20vs%20MPLS.md) (ya ajustada al feedback del profesor), de las instrucciones del proyecto y del estado real del repositorio.
 
-**Última actualización:** 2026-12-02 · Emilio (con agente), al fusionar el PR #6
+**Última actualización:** 2026-12-02 17:47 · Emilio (con agente), segunda corrida de la tormenta en la VM de Emilio
 
 ## Fechas
 
@@ -80,7 +80,9 @@ Responsable: **Emilio** · Revisa: **Andrés**
   - Avance (Andrés, con agente, 2 dic): script en master (commit 2ceb06b, PR #4), probado solo en la nube con OVS en espacio de usuario (sin STP 351 423 paquetes en 5 s; con STP 17). En la VM, sin STP la tormenta empezó antes del `arping` (249 820 paquetes en los 2 s previos). El ajuste que captura qué trama da vueltas (commit 8666f06) se fusionó con el PR #6, junto con la corrida en la VM.
   - Resultado: sin STP, 1 050 153 paquetes en los 5 s posteriores al arping (~210 000 por segundo); con STP, 23 (las BPDU y el ARP). Con STP: raíz s1, s4-eth2 bloqueado, convergencia en 30,7 s.
   - Resultado no esperado, para el informe (rúbrica 2e): sin STP, la tormenta empezó **antes** del arping (335 605 paquetes en los 2 s previos). La trama que da vueltas es un *Neighbor Advertisement* de IPv6 a todos los nodos (`ff02::1`), que el sistema envía solo al levantar una interfaz. Sin STP, cualquier broadcast o multicast basta para tumbar la red, aunque nadie lo envíe a propósito.
+  - Segunda corrida (Emilio, VM de Emilio, 2 dic 17:36, `resultados/tormenta_vm_emilio/tabla.txt`): sin STP, 975 182 paquetes en los 5 s posteriores al arping (195 036 por segundo); con STP, 23. Convergencia con STP en 30,4 s, raíz s1, bloqueado s4-eth2. Las dos condiciones pasan. `tormenta_empezo_antes_del_arping` = `true` (269 021 paquetes en los 2 s previos): las tramas capturadas en s2-eth2 son *Neighbor Advertisement* de IPv6 a `ff02::1`, igual que en la VM de Andrés. Después de correr: `sudo mn -c` sin errores, ninguna interfaz `s[1-4]-eth` colgada, `disable_ipv6` = 0 y `find resultados -user root` sin resultados.
 - [ ] **T1.4** Andrés revisa `stp.py`, `ovs_stp.py`, `verificar_stp.py` y la tormenta, y anota sus dudas aquí abajo o en la bitácora — **para mié 2, mediodía**
+  - Incluye comprobar que `tormenta_broadcast.py` tenga docstring de módulo y de cada función (ya los tiene; se completaron los de `Caso.total`, `paquetes_antes`, `paquetes_despues`, `a_dict` y `main`).
 
 ## Fase 2 — Escenario MPLS
 
@@ -197,3 +199,5 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 | 2026-12-02 | Andrés (con agente) | T1.3 completa: `tormenta_broadcast.py` (PR #4 y su ajuste) corrido en la VM de Andrés; sin STP 1 050 153 paquetes en 5 s, con STP 23. La tormenta sin STP empezó antes del arping por un *Neighbor Advertisement* de IPv6; queda en el resultado de T1.3. Responsable en el plan: Emilio; el borrador lo hizo Andrés con un agente, a pedido de Andrés, y Emilio lo fusionó (PR #4). |
 | 2026-12-02 | Andrés (con agente) | T4.1, T4.3 y T4.4 completas: dashboard del PR #5, fusionado por Emilio. Responsable en el plan: Emilio; el borrador lo hizo Andrés con un agente. Faltan T4.5 (revisión) y T4.6 (capturas). T4.2 no se hizo: ver Pendientes de decisión. |
 | 2026-12-02 | Emilio (con agente) | Se fusiona el PR #6 (tormenta) con los cambios locales de Emilio: conflictos de PLAN.md resueltos combinando los dos lados. T4.4 queda con la evidencia de los dos; se retira la propuesta sobre la tormenta después del congelamiento, porque T1.3 ya está hecha; fase 4 al día con T4.6. |
+| 2026-12-02 | Emilio (con agente) | Docstrings de la tormenta: el plan no los cubría. El script ya tenía el de módulo y casi todos los de función; se agregan los de `Caso.total`, `paquetes_antes`, `paquetes_despues`, `a_dict` y `main` (solo texto, sin cambio de comportamiento) y se suma la revisión a T1.4. |
+| 2026-12-02 | Emilio (con agente) | T1.3 repetida en la VM de Emilio (17:36): sin STP 975 182 paquetes en 5 s, con STP 23; `tormenta_empezo_antes_del_arping` = `true`, causado por *Neighbor Advertisement* de IPv6 a `ff02::1`, como en la VM de Andrés. Limpieza verificada: sin interfaces ni procesos colgados, `disable_ipv6` = 0 y sin archivos de root en `resultados/`. Los archivos de esta corrida quedan en `resultados/tormenta_vm_emilio/` para no pisar los de Andrés. |

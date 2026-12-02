@@ -1,0 +1,134 @@
+{
+  "fecha": "2026-12-02T17:37:44",
+  "estimulo": "arping -c 1 a 10.0.0.99 desde h1",
+  "segundos_despues": 5,
+  "casos": [
+    {
+      "caso": "sin STP",
+      "stp_activo": false,
+      "paquetes_antes": 269021,
+      "paquetes_despues": 975182,
+      "muestras": {
+        "-2": {
+          "s1": 0,
+          "s2": 0,
+          "s3": 0,
+          "s4": 0
+        },
+        "-1": {
+          "s1": 45871,
+          "s2": 22934,
+          "s3": 22934,
+          "s4": 45869
+        },
+        "0": {
+          "s1": 89693,
+          "s2": 44799,
+          "s3": 44832,
+          "s4": 89697
+        },
+        "1": {
+          "s1": 205084,
+          "s2": 102467,
+          "s3": 102501,
+          "s4": 205121
+        },
+        "2": {
+          "s1": 262213,
+          "s2": 131021,
+          "s3": 131094,
+          "s4": 262295
+        },
+        "3": {
+          "s1": 318533,
+          "s2": 159158,
+          "s3": 159200,
+          "s4": 318527
+        },
+        "4": {
+          "s1": 364135,
+          "s2": 182003,
+          "s3": 182092,
+          "s4": 364138
+        },
+        "5": {
+          "s1": 414748,
+          "s2": 207280,
+          "s3": 207364,
+          "s4": 414811
+        }
+      }
+    },
+    {
+      "caso": "con STP",
+      "stp_activo": true,
+      "paquetes_antes": 11,
+      "paquetes_despues": 23,
+      "muestras": {
+        "-2": {
+          "s1": 55,
+          "s2": 23,
+          "s3": 23,
+          "s4": 23
+        },
+        "-1": {
+          "s1": 57,
+          "s2": 24,
+          "s3": 24,
+          "s4": 24
+        },
+        "0": {
+          "s1": 60,
+          "s2": 25,
+          "s3": 25,
+          "s4": 25
+        },
+        "1": {
+          "s1": 65,
+          "s2": 27,
+          "s3": 27,
+          "s4": 27
+        },
+        "2": {
+          "s1": 65,
+          "s2": 27,
+          "s3": 27,
+          "s4": 27
+        },
+        "3": {
+          "s1": 68,
+          "s2": 28,
+          "s3": 28,
+          "s4": 28
+        },
+        "4": {
+          "s1": 68,
+          "s2": 28,
+          "s3": 28,
+          "s4": 28
+        },
+        "5": {
+          "s1": 71,
+          "s2": 29,
+          "s3": 29,
+          "s4": 29
+        }
+      }
+    }
+  ],
+  "tormenta_empezo_antes_del_arping": true,
+  "tramas_durante_la_tormenta": [
+    "17:37:02.752994 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32",
+    "17:37:02.752994 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32",
+    "17:37:02.752995 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32",
+    "17:37:02.752995 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32",
+    "17:37:02.752995 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32",
+    "17:37:02.752995 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32",
+    "17:37:02.753042 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32",
+    "17:37:02.753043 9a:89:82:75:e3:b6 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::9889:82ff:fe75:e3b6 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::9889:82ff:fe75:e3b6, length 32",
+    "17:37:02.753044 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32",
+    "17:37:02.753045 9a:89:82:75:e3:b6 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::9889:82ff:fe75:e3b6 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::9889:82ff:fe75:e3b6, length 32"
+  ],
+  "tormenta_sin_stp": true,
+  "estable_con_stp": true
+}

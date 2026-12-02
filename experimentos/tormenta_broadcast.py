@@ -78,17 +78,21 @@ class Caso:
     muestras: dict[int, dict[str, int]]
 
     def total(self, segundo: int) -> int:
+        """Paquetes enviados por s1-s4 en conjunto, acumulados hasta ese segundo."""
         return sum(self.muestras[segundo].values())
 
     @property
     def paquetes_antes(self) -> int:
+        """Paquetes en los 2 s previos al arping. Si ya es enorme, la tormenta empezó antes."""
         return self.total(0) - self.total(-SEGUNDOS_ANTES)
 
     @property
     def paquetes_despues(self) -> int:
+        """Paquetes en los 5 s posteriores al arping: la cifra que se compara con los umbrales."""
         return self.total(SEGUNDOS_DESPUES) - self.total(0)
 
     def a_dict(self) -> dict[str, object]:
+        """El caso como diccionario para resumen.json (los segundos pasan a texto)."""
         return {'caso': self.nombre, 'stp_activo': self.stp_activo,
                 'paquetes_antes': self.paquetes_antes, 'paquetes_despues': self.paquetes_despues,
                 'muestras': {str(s): c for s, c in self.muestras.items()}}
@@ -198,6 +202,10 @@ def escribir_tabla(sin_stp: Caso, con_stp: Caso) -> str:
 
 
 def main() -> None:
+    """Corre los dos casos y guarda tabla.txt, resumen.json y bitacora.txt.
+
+    Sale con 0 solo si sin STP hay tormenta y con STP los contadores quedan estables.
+    """
     if os.geteuid() != 0:
         sys.exit('Ejecuta con sudo: sudo python3 -m experimentos.tormenta_broadcast')
     paquetes_apt = {'ovs-vsctl': 'openvswitch-switch', 'arping': 'iputils-arping',

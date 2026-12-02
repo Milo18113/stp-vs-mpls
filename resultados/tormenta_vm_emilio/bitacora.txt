@@ -1,0 +1,72 @@
+Fase 1 - tormenta de broadcast | 2026-12-02 17:36:53
+
+========================================================================
+SIN STP: un ARP broadcast desde H1 a 10.0.0.99
+========================================================================
+  STP apagado en s1-s4: el núcleo tiene un ciclo
+[h1] $ arping -c 1 -w 1 -I h1-eth0 10.0.0.99
+ARPING 10.0.0.99 from 10.0.0.10 h1-eth0
+Sent 1 probes (1 broadcast(s))
+Received 0 response(s)
+  Tramas capturadas en s2-eth2 durante la tormenta:
+    17:37:02.752994 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32
+    17:37:02.752994 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32
+    17:37:02.752995 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32
+    17:37:02.752995 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32
+    17:37:02.752995 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32
+    17:37:02.752995 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32
+    17:37:02.753042 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32
+    17:37:02.753043 9a:89:82:75:e3:b6 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::9889:82ff:fe75:e3b6 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::9889:82ff:fe75:e3b6, length 32
+    17:37:02.753044 e6:01:05:1d:8a:f4 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::e401:5ff:fe1d:8af4 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::e401:5ff:fe1d:8af4, length 32
+    17:37:02.753045 9a:89:82:75:e3:b6 > 33:33:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fe80::9889:82ff:fe75:e3b6 > ff02::1: ICMP6, neighbor advertisement, tgt is fe80::9889:82ff:fe75:e3b6, length 32
+  t = -2 s   total          0   s1:         0  s2:         0  s3:         0  s4:         0
+  t = -1 s   total    137,608   s1:    45,871  s2:    22,934  s3:    22,934  s4:    45,869
+  t = +0 s   total    269,021   s1:    89,693  s2:    44,799  s3:    44,832  s4:    89,697   <- arping
+  t = +1 s   total    615,173   s1:   205,084  s2:   102,467  s3:   102,501  s4:   205,121
+  t = +2 s   total    786,623   s1:   262,213  s2:   131,021  s3:   131,094  s4:   262,295
+  t = +3 s   total    955,418   s1:   318,533  s2:   159,158  s3:   159,200  s4:   318,527
+  t = +4 s   total  1,092,368   s1:   364,135  s2:   182,003  s3:   182,092  s4:   364,138
+  t = +5 s   total  1,244,203   s1:   414,748  s2:   207,280  s3:   207,364  s4:   414,811
+  Paquetes en los 2 s previos: 269,021 | en los 5 s después del arping: 975,182 (195,036 por segundo)
+
+========================================================================
+CON STP: un ARP broadcast desde H1 a 10.0.0.99
+========================================================================
+  STP convergió en 30.4 s | raíz: s1 | bloqueados: ['s4-eth2']
+[h1] $ arping -c 1 -w 1 -I h1-eth0 10.0.0.99
+ARPING 10.0.0.99 from 10.0.0.10 h1-eth0
+Sent 1 probes (1 broadcast(s))
+Received 0 response(s)
+  t = -2 s   total        124   s1:        55  s2:        23  s3:        23  s4:        23
+  t = -1 s   total        129   s1:        57  s2:        24  s3:        24  s4:        24
+  t = +0 s   total        135   s1:        60  s2:        25  s3:        25  s4:        25   <- arping
+  t = +1 s   total        146   s1:        65  s2:        27  s3:        27  s4:        27
+  t = +2 s   total        146   s1:        65  s2:        27  s3:        27  s4:        27
+  t = +3 s   total        152   s1:        68  s2:        28  s3:        28  s4:        28
+  t = +4 s   total        152   s1:        68  s2:        28  s3:        28  s4:        28
+  t = +5 s   total        158   s1:        71  s2:        29  s3:        29  s4:        29
+  Paquetes en los 2 s previos: 11 | en los 5 s después del arping: 23 (5 por segundo)
+
+========================================================================
+Resultado
+========================================================================
+Paquetes enviados por los puertos de s1-s4 (acumulados desde que se creó la red)
+Estímulo en t = 0: un solo ARP broadcast desde H1 a una IP que nadie tiene
+
+ t (s)      sin STP      con STP
+    -2            0          124
+    -1      137,608          129
+    +0      269,021          135   <- arping
+    +1      615,173          146
+    +2      786,623          146
+    +3      955,418          152
+    +4    1,092,368          152
+    +5    1,244,203          158
+
+Paquetes en los 5 s posteriores al arping: sin STP 975,182, con STP 23
+
+  [PASA ] Sin STP, un solo broadcast genera más de 10,000 paquetes en 5 s
+  [PASA ] Con STP, el mismo broadcast deja los contadores estables (≤ 200 paquetes en 5 s)
+  Nota: sin STP la tormenta empezó antes del arping (269,021 paquetes en los 2 s previos): la desató una trama automática del sistema al levantar las interfaces. Las tramas capturadas muestran cuál.
+
+Resultados en /home/stp-vs-mpls/stp-vs-mpls/resultados/tormenta
