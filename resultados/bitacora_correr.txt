@@ -1,0 +1,86 @@
+Fase 3 - medición | 2026-11-30 16:57:02
+  escenarios: stp, mpls | 5 repeticiones | 30 s por flujo
+  repeticiones anteriores de stp movidas a /home/alanchimba/stp-vs-mpls/resultados/stp/anteriores/20261130_165702
+  repeticiones anteriores de mpls movidas a /home/alanchimba/stp-vs-mpls/resultados/mpls/anteriores/20261130_165702
+
+========================================================================
+STP · repetición 1 de 5
+========================================================================
+  A:   4.75 Mbps (0 retr.)  B:   4.76 Mbps (0 retr.)  | suma   9.51 Mbps | RTT   201.1 ms | red lista en 36 s
+  metadatos: {'raiz': 's1', 'puertos_bloqueados': ['s4-eth2'], 'segundos_convergencia': 30.6}
+  -> /home/alanchimba/stp-vs-mpls/resultados/stp/rep_01.json
+
+========================================================================
+MPLS · repetición 1 de 5
+========================================================================
+  A:   9.51 Mbps (320 retr.)  B:   9.51 Mbps (327 retr.)  | suma  19.01 Mbps | RTT   773.8 ms | red lista en 1 s
+  metadatos: {'mtu_nucleo': 1600, 'lsp': ['A: 10.0.2.11 por r2 (100 -> 101)', 'B: 10.0.2.12 por r3 (200 -> 201)'], 'mb_por_r2': 40.213, 'mb_por_r3': 40.222}
+  -> /home/alanchimba/stp-vs-mpls/resultados/mpls/rep_01.json
+
+========================================================================
+STP · repetición 2 de 5
+========================================================================
+  A:   9.09 Mbps (0 retr.)  B:   0.42 Mbps (0 retr.)  | suma   9.51 Mbps | RTT   100.5 ms | red lista en 38 s
+  metadatos: {'raiz': 's1', 'puertos_bloqueados': ['s4-eth2'], 'segundos_convergencia': 30.6}
+  -> /home/alanchimba/stp-vs-mpls/resultados/stp/rep_02.json
+
+========================================================================
+MPLS · repetición 2 de 5
+========================================================================
+  A:   9.51 Mbps (321 retr.)  B:   9.51 Mbps (330 retr.)  | suma  19.01 Mbps | RTT   781.4 ms | red lista en 1 s
+  metadatos: {'mtu_nucleo': 1600, 'lsp': ['A: 10.0.2.11 por r2 (100 -> 101)', 'B: 10.0.2.12 por r3 (200 -> 201)'], 'mb_por_r2': 40.197, 'mb_por_r3': 40.214}
+  -> /home/alanchimba/stp-vs-mpls/resultados/mpls/rep_02.json
+
+========================================================================
+STP · repetición 3 de 5
+========================================================================
+  A:   4.72 Mbps (0 retr.)  B:   4.76 Mbps (0 retr.)  | suma   9.48 Mbps | RTT   202.2 ms | red lista en 36 s
+  metadatos: {'raiz': 's1', 'puertos_bloqueados': ['s4-eth2'], 'segundos_convergencia': 30.6}
+  -> /home/alanchimba/stp-vs-mpls/resultados/stp/rep_03.json
+
+========================================================================
+MPLS · repetición 3 de 5
+========================================================================
+  A:   9.47 Mbps (322 retr.)  B:   9.51 Mbps (330 retr.)  | suma  18.98 Mbps | RTT   775.2 ms | red lista en 1 s
+  metadatos: {'mtu_nucleo': 1600, 'lsp': ['A: 10.0.2.11 por r2 (100 -> 101)', 'B: 10.0.2.12 por r3 (200 -> 201)'], 'mb_por_r2': 40.106, 'mb_por_r3': 40.144}
+  -> /home/alanchimba/stp-vs-mpls/resultados/mpls/rep_03.json
+
+========================================================================
+STP · repetición 4 de 5
+========================================================================
+  A:   4.75 Mbps (0 retr.)  B:   4.72 Mbps (0 retr.)  | suma   9.47 Mbps | RTT   202.5 ms | red lista en 36 s
+  metadatos: {'raiz': 's1', 'puertos_bloqueados': ['s4-eth2'], 'segundos_convergencia': 30.6}
+  -> /home/alanchimba/stp-vs-mpls/resultados/stp/rep_04.json
+
+========================================================================
+MPLS · repetición 4 de 5
+========================================================================
+  A:   9.47 Mbps (321 retr.)  B:   9.47 Mbps (329 retr.)  | suma  18.94 Mbps | RTT   772.8 ms | red lista en 1 s
+  metadatos: {'mtu_nucleo': 1600, 'lsp': ['A: 10.0.2.11 por r2 (100 -> 101)', 'B: 10.0.2.12 por r3 (200 -> 201)'], 'mb_por_r2': 40.096, 'mb_por_r3': 40.115}
+  -> /home/alanchimba/stp-vs-mpls/resultados/mpls/rep_04.json
+
+========================================================================
+STP · repetición 5 de 5
+========================================================================
+  A:   4.72 Mbps (0 retr.)  B:   4.72 Mbps (0 retr.)  | suma   9.44 Mbps | RTT   204.0 ms | red lista en 38 s
+  metadatos: {'raiz': 's1', 'puertos_bloqueados': ['s4-eth2'], 'segundos_convergencia': 30.8}
+  -> /home/alanchimba/stp-vs-mpls/resultados/stp/rep_05.json
+
+========================================================================
+MPLS · repetición 5 de 5
+========================================================================
+  A:   9.44 Mbps (323 retr.)  B:   9.44 Mbps (330 retr.)  | suma  18.88 Mbps | RTT   789.8 ms | red lista en 2 s
+  metadatos: {'mtu_nucleo': 1600, 'lsp': ['A: 10.0.2.11 por r2 (100 -> 101)', 'B: 10.0.2.12 por r3 (200 -> 201)'], 'mb_por_r2': 39.934, 'mb_por_r3': 39.967}
+  -> /home/alanchimba/stp-vs-mpls/resultados/mpls/rep_05.json
+
+========================================================================
+Resumen (media ± desviación estándar)
+========================================================================
+  escenario          flujo A         flujo B              suma          RTT (ms)
+  stp           5.61 ±  1.95    3.88 ±  1.93      9.48 ±  0.03     182.1 ±  45.6
+            CV de la suma: 0.3 %  (n = 5)
+  mpls          9.48 ±  0.03    9.48 ±  0.03     18.96 ±  0.06     778.6 ±   7.1
+            CV de la suma: 0.3 %  (n = 5)
+  MPLS aprovecha 2.00 veces la capacidad que aprovecha STP
+
+  -> /home/alanchimba/stp-vs-mpls/resultados/resumen.json
