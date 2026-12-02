@@ -9,7 +9,7 @@ Herramienta en Python y Mininet que compara STP (conmutación de capa 2 con Open
 | Parte | Qué incluye | Estado |
 |---|---|---|
 | [Etapa 1](etapa1/) | Validar Mininet y MPLS: un camino IP, inserción, intercambio y eliminación de etiquetas, y los dos LSP | Completa: 17 de 17 pruebas en las máquinas de los dos |
-| [Escenarios](experimentos/) | Contrato común (`experimentos/topologia.py` y `experimentos/domain/modelos.py`), escenario STP con Open vSwitch y escenario MPLS, cada uno con su verificación | STP: 6 de 6 (falta correr la demo de la tormenta en la VM); MPLS: 8 de 8, en revisión |
+| [Escenarios](experimentos/) | Contrato común (`experimentos/topologia.py` y `experimentos/domain/modelos.py`), escenario STP con Open vSwitch y escenario MPLS, cada uno con su verificación | STP: 6 de 6 y demo de la tormenta hecha (sin STP, 1 050 153 paquetes en 5 s; con STP, 23); MPLS: 8 de 8; los dos en revisión |
 | Medición | Los dos flujos iperf3 a la vez y ping bajo carga, 5 repeticiones por escenario, con los resultados en JSON | Corrida final hecha (STP 9,48 Mbps, MPLS 18,96 Mbps); en revisión |
 | [Dashboard](dashboard/) | Streamlit y Plotly sobre los JSON de `resultados/` | Listo; falta la revisión |
 
