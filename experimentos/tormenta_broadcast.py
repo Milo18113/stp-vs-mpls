@@ -19,11 +19,12 @@ la VM. La red sin STP se destruye a los 5 s, y eso corta la tormenta.
 
 Tramas automáticas: al levantar las interfaces, el sistema envía tramas de
 broadcast o multicast por su cuenta. Sin STP, cualquiera de ellas basta para
-desatar la tormenta, incluso antes del arping (pasó en la VM el 2 dic). Para
-reducirlas, el script apaga IPv6 en las interfaces nuevas mientras corre y al
-final devuelve los valores originales. Además, sin STP captura unas tramas en
-s2 durante la tormenta, para mostrar qué es lo que da vueltas, y el resumen
-indica si la tormenta empezó antes del arping.
+desatar la tormenta, incluso antes del arping. Para reducirlas, el script apaga
+IPv6 en las interfaces nuevas mientras corre y al final devuelve los valores
+originales. Aun así, en la VM (2 dic) se coló un Neighbor Advertisement de IPv6
+a todos los nodos (ff02::1) y desató la tormenta antes del arping. Por eso,
+sin STP, el script captura unas tramas en s2 durante la tormenta, para mostrar
+qué es lo que da vueltas, y el resumen indica si empezó antes del arping.
 
 Deja en resultados/tormenta/: tabla.txt, resumen.json y bitacora.txt.
 """
