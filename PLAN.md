@@ -2,7 +2,7 @@
 
 Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cuándo está lista. Sale de la [propuesta v2](indicaciones/Propuesta%20de%20Proyecto%20de%20Redes%20STP%20vs%20MPLS.md) (ya ajustada al feedback del profesor), de las instrucciones del proyecto y del estado real del repositorio.
 
-**Última actualización:** 2026-12-02 17:47 · Emilio (con agente), segunda corrida de la tormenta en la VM de Emilio
+**Última actualización:** 2026-12-02 19:00 · Andrés (con agente), revisión final desde un clon limpio (T5.6)
 
 ## Fechas
 
@@ -35,7 +35,7 @@ Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cu
 | [2. MPLS](#fase-2--escenario-mpls) | Andrés | Emilio | 🟡 Código y verificación listos (8 de 8); falta revisión |
 | [3. Medición](#fase-3--medición) | Andrés | Emilio | 🟡 Corrida final lista (STP 9,48 Mbps, MPLS 18,96 Mbps); falta revisión |
 | [4. Dashboard](#fase-4--dashboard) | Emilio | Andrés | 🟡 Funciona con los datos reales y con capturas (T4.6); falta la revisión de Andrés |
-| [5. Revisión final, informe y entrega](#fase-5--revisión-final-informe-y-entrega-mié-2-dic) | Ambos | — | ⬜ Pendiente |
+| [5. Revisión final, informe y entrega](#fase-5--revisión-final-informe-y-entrega-mié-2-dic) | Ambos | — | 🟡 Clon limpio en la VM: todo pasa (T5.6); faltan el informe y la entrega |
 | [6. Defensa](#fase-6--preparar-la-defensa-después-de-la-entrega) | Ambos | — | ⬜ Después de la entrega |
 
 **Ruta crítica:** corridas de verificación (T1.2, T2.2) → corrida final (T3.4) → dashboard con datos reales (T4.4) y sección de resultados del informe (T5.4) → revisión final (T5.6) → entrega (T5.9).
@@ -149,8 +149,11 @@ Responsable: **Emilio** · Revisa: **Andrés** · Corre en Windows, sin Mininet.
   - Avance (Emilio, con agente, 2 dic): tabla de estado actualizada, sección «Cómo abrir el dashboard» y estructura con `resultados/` y `dashboard/`. Falta: volver a actualizar la tabla de estado cuando se corra la tormenta en la VM (T1.3) y terminen las revisiones.
 - [ ] **T5.6** Revisión final de código, juntos — **mié 2, antes de las 18:00**
   - Desde un `git clone` limpio en la VM: pruebas del dominio, `verificar_stp`, `verificar_mpls` y `correr --repeticiones 1 --duracion 10`.
+    - ✅ 2026-12-02 17:19 · Andrés · evidencia: salida completa en la VM de Andrés (Ubuntu 24.04.5, kernel 7.0.0-38), sobre un clon de `master` en 843f71d. El código no cambió después: fa57320 solo agrega docstrings. Resultados: 20 de 20 pruebas; `verificar_stp` 6 de 6 (convergencia en 30,7 s, raíz s1, bloqueado s4-eth2, 20 ICMP por s2 y 0 por s3); `verificar_mpls` 8 de 8 (M8: 9,31 + 9,31 Mbps); `tormenta_broadcast` con los dos criterios en PASA (sin STP 1 049 622 paquetes en 5 s, con STP 23; de nuevo empezó antes del arping por un *Neighbor Advertisement* de IPv6); `correr` de prueba con STP 9,47 Mbps y MPLS 18,92 Mbps (2,00 veces). También corrió la tormenta, que no estaba en la lista.
   - Recorrer la tabla de [requisitos del profesor](#requisitos-del-profesor).
   - Sin código muerto, rutas fijas ni archivos de root.
+    - Avance: pasada de Emilio en Windows (`ruff` limpio, sin rutas fijas) y en su VM (`find resultados -user root` vacío), según la bitácora del 2 dic.
+  - Falta para cerrarla: recorrer la tabla de requisitos juntos. Siguen abiertos T5.4 (conclusiones limitadas al montaje) y las revisiones cruzadas (T1.4, T2.3, T3.6, T4.5).
 - [ ] **T5.7** Congelar el código: desde aquí solo informe — **mié 2, 18:00**
 - [ ] **T5.8** Releer el informe completo y exportarlo a PDF — juntos — **mié 2, noche**
 - [ ] **T5.9** Subir la entrega a D2L con el enlace al repositorio — Emilio — **mié 2, noche**
@@ -201,3 +204,4 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 | 2026-12-02 | Emilio (con agente) | Se fusiona el PR #6 (tormenta) con los cambios locales de Emilio: conflictos de PLAN.md resueltos combinando los dos lados. T4.4 queda con la evidencia de los dos; se retira la propuesta sobre la tormenta después del congelamiento, porque T1.3 ya está hecha; fase 4 al día con T4.6. |
 | 2026-12-02 | Emilio (con agente) | Docstrings de la tormenta: el plan no los cubría. El script ya tenía el de módulo y casi todos los de función; se agregan los de `Caso.total`, `paquetes_antes`, `paquetes_despues`, `a_dict` y `main` (solo texto, sin cambio de comportamiento) y se suma la revisión a T1.4. |
 | 2026-12-02 | Emilio (con agente) | T1.3 repetida en la VM de Emilio (17:36): sin STP 975 182 paquetes en 5 s, con STP 23; `tormenta_empezo_antes_del_arping` = `true`, causado por *Neighbor Advertisement* de IPv6 a `ff02::1`, como en la VM de Andrés. Limpieza verificada: sin interfaces ni procesos colgados, `disable_ipv6` = 0 y sin archivos de root en `resultados/`. Los archivos de esta corrida quedan en `resultados/tormenta_vm_emilio/` para no pisar los de Andrés. |
+| 2026-12-02 | Andrés (con agente) | T5.6, parte del clon limpio: hecha por Andrés a las 17:19, antes del congelamiento, sobre 843f71d (fa57320 solo agrega docstrings). Pasan las pruebas del dominio (20 de 20), `verificar_stp` (6 de 6), `verificar_mpls` (8 de 8), la tormenta y la corrida de prueba (STP 9,47 Mbps, MPLS 18,92 Mbps). T5.6 queda abierta: falta recorrer la tabla de requisitos juntos. Desde las 18:00 no hay commits de código: el último cambio de código es fa57320 (17:48). La salida no se sube al repo porque sus `resultados/` pisarían los de la corrida final; queda en la VM de Andrés (`~/revision-final`). |
