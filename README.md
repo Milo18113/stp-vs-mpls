@@ -4,6 +4,13 @@ Proyecto final de Redes de Computadoras · Andrés Lanchimba y Emilio Puga
 
 Herramienta en Python y Mininet que compara STP (conmutación de capa 2 con Open vSwitch) y MPLS (reenvío por etiquetas del kernel de Linux) sobre la misma topología y con el mismo tráfico. Al final, un dashboard reúne los resultados de los dos escenarios.
 
+## Entrega
+
+- **Informe:** [docs/entrega/informe_stp_vs_mpls.pdf](docs/entrega/informe_stp_vs_mpls.pdf)
+- **Presentación:** [docs/entrega/presentacion_stp_vs_mpls.pdf](docs/entrega/presentacion_stp_vs_mpls.pdf)
+
+Son las versiones entregadas en D2L. Cada cifra del informe sale de los archivos de [`resultados/`](resultados/).
+
 ## Estado
 
 | Parte | Qué incluye | Estado |
@@ -86,6 +93,9 @@ stp-vs-mpls/
 ├── experimentos/              escenarios STP y MPLS, verificaciones y medición
 ├── resultados/                JSON de la medición, verificaciones y tormenta (ver experimentos/README.md)
 ├── dashboard/                 app de Streamlit y capturas de pantalla
+├── docs/
+│   ├── entrega/               PDF del informe y de la presentación entregados
+│   └── informe/               borradores del informe en Markdown
 └── tests/                     pruebas del dominio, sin Mininet
 ```
 
