@@ -11,9 +11,9 @@ Cinco repeticiones de 30 s por escenario, intercaladas. Media ± desviación est
 | Escenario | Flujo A (Mbps) | Flujo B (Mbps) | Suma (Mbps) | CV de la suma | RTT promedio bajo carga |
 |---|---:|---:|---:|---:|---:|
 | STP | 5,61 ± 1,95 | 3,88 ± 1,93 | **9,48 ± 0,03** | 0,29 % | 182 ± 46 ms |
-| MPLS | 9,48 ± 0,03 | 9,49 ± 0,03 | **18,97 ± 0,06** | 0,30 % | 779 ± 7 ms |
+| MPLS | 9,48 ± 0,03 | 9,48 ± 0,03 | **18,96 ± 0,06** | 0,30 % | 779 ± 7 ms |
 
-MPLS entregó **2,00 veces** la tasa total de STP (18,97 / 9,48).
+MPLS entregó **2,00 veces** la tasa total de STP (18,96 / 9,48).
 
 ### Cada repetición
 
@@ -34,7 +34,7 @@ La hipótesis decía que con STP la suma se acercaría a 10 Mbps y con MPLS a 20
 | Escenario | Capacidad de los caminos usados | Suma medida | Aprovechamiento |
 |---|---:|---:|---:|
 | STP | 10 Mbps (un camino) | 9,48 Mbps | 94,8 % |
-| MPLS | 20 Mbps (dos caminos) | 18,97 Mbps | 94,8 % |
+| MPLS | 20 Mbps (dos caminos) | 18,96 Mbps | 94,8 % |
 
 Los dos escenarios aprovechan igual de bien cada camino que usan: la diferencia está en cuántos caminos usan. El 5 % restante es, en su mayor parte, el costo de las cabeceras: cada trama lleva 1448 bytes de datos de TCP en 1514 bytes (1518 con la etiqueta MPLS), lo que limita la tasa útil a cerca del 95,5 % de la capacidad del enlace.
 
@@ -78,7 +78,7 @@ En la VM de Emilio la verificación de MPLS sí pasó (dos flujos de 5 s: 8,76 +
 
 Las conclusiones valen para este montaje: la topología base emulada en Mininet, con dos caminos de 10 Mbps, accesos de 100 Mbps y dos flujos TCP de 30 s.
 
-1. **MPLS con dos LSP estáticos aprovechó el doble de capacidad que STP:** 18,97 frente a 9,48 Mbps, con una variación muy baja en los dos (CV de 0,3 %). Esto confirma la hipótesis de la propuesta.
+1. **MPLS con dos LSP estáticos aprovechó el doble de capacidad que STP:** 18,96 frente a 9,48 Mbps, con una variación muy baja en los dos (CV de 0,3 %). Esto confirma la hipótesis de la propuesta.
 2. **STP evita los bucles a costa de dejar un camino ocioso.** Bloqueó s4-eth2, así que la mitad de la capacidad del núcleo no se usó y los dos flujos tuvieron que compartir 10 Mbps. La demo de la tormenta muestra por qué ese bloqueo es necesario: sin STP, una sola trama de broadcast o multicast genera unos 200 000 paquetes por segundo (1 050 153 en 5 s en la corrida de Andrés y 975 182 en la de Emilio).
 3. **MPLS reparte el tráfico, pero a cambio de configuración manual:** una ruta /32 etiquetada por destino en R1, rutas de etiquetas en cada router, `platform_labels` e `input=1` por router, MTU mayor en el núcleo y `rp_filter=0`. Con LSP estáticos tampoco hay recuperación automática ante fallas, algo que este proyecto no midió.
 4. **La latencia bajo carga no sirve para comparar los protocolos en este montaje:** la diferencia (779 frente a 182 ms) viene del llenado de las colas, no del reenvío. Como pedía la retroalimentación, la tasa de transferencia y la latencia permiten analizar rendimiento, pero no bastan para afirmar que un protocolo ofrece mejor calidad de servicio en general.
