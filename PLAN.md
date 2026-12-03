@@ -2,7 +2,7 @@
 
 Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cuándo está lista. Sale de la [propuesta v2](indicaciones/Propuesta%20de%20Proyecto%20de%20Redes%20STP%20vs%20MPLS.md) (ya ajustada al feedback del profesor), de las instrucciones del proyecto y del estado real del repositorio.
 
-**Última actualización:** 2026-12-02 22:05 · Emilio (con agente), fusión con el PR #10: secciones de Andrés en el Google Doc (T5.3, T5.4), T4.7 aceptada y secciones de Emilio listas para pegar en el Doc (T5.2)
+**Última actualización:** 2026-12-02 23:15 · Emilio (con agente), PDF del informe y de la presentación en docs/entrega/ y enlazados en el README
 
 ## Fechas
 
@@ -171,6 +171,7 @@ Responsable: **Emilio** · Revisa: **Andrés** · Corre en Windows, sin Mininet.
   - Falta para cerrarla: recorrer la tabla de requisitos juntos. Siguen abiertos T5.4 (conclusiones limitadas al montaje) y las revisiones cruzadas (T1.4, T2.3, T3.6, T4.5).
 - [ ] **T5.7** Congelar el código: desde aquí solo informe — **mié 2, 18:00**
 - [ ] **T5.8** Releer el informe completo y exportarlo a PDF — juntos — **mié 2, noche**
+  - Avance (Emilio, con agente, 2 dic 23:15): PDF exportados en [docs/entrega/informe_stp_vs_mpls.pdf](docs/entrega/informe_stp_vs_mpls.pdf) (22 páginas) y [docs/entrega/presentacion_stp_vs_mpls.pdf](docs/entrega/presentacion_stp_vs_mpls.pdf) (13 diapositivas), enlazados desde el README. Revisado el texto del PDF: tiene la corrección de la tormenta (§6.4, «sentidos opuestos») y no quedan marcas de Markdown. Falta confirmar la relectura conjunta.
 - [ ] **T5.9** Subir la entrega a D2L con el enlace al repositorio — Emilio — **mié 2, noche**
 
 ## Fase 6 — Preparar la defensa (después de la entrega)
@@ -242,3 +243,4 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 | 2026-12-02 | Andrés (con agente) | T4.7 revisada y aceptada por Andrés: fusionó el PR #9 (21:47); 24 de 24 pruebas y `AppTest` sin excepciones. PLAN.md vuelve a finales de línea LF (el PR #9 lo había pasado a CRLF) y se corrige la línea de la bitácora de T4.7, que tenía caracteres de control por los escapes de PowerShell. Se quitan las líneas de avance duplicadas de T5.3 y T5.4 y los enlaces a `docs/informe/parte_emilio.md` y `docs/handoff_vm.md`, que `.gitignore` deja fuera del repo. |
 | 2026-12-02 | Emilio (con agente) | T5.2: secciones 1, 3, 4, 8 y 12 pulidas en `docs/informe/parte_emilio_para_pegar.md` para pegar en el Doc; corrige la explicación de la tormenta (hoja 2) y quita repeticiones de §8 y agrega la pestaña «Topología» de T4.7 (comentarios de Andrés en el Doc). Emilio indica que Andrés escribe sus secciones (2, 5, 6, 7, 9, 10 y 11) en el mismo Doc, así que T5.3 y T5.4 vuelven a Andrés; los borradores de Emilio quedan como base. No se marca T5.2: falta pegarla en el Doc. |
 | 2026-12-02 | Emilio (con agente) | Se fusiona `origin/master` (PR #9 y #10) con el commit local d4087c9: conflictos de PLAN.md resueltos combinando los dos lados (última actualización, avance de T5.2 y bitácora). |
+| 2026-12-02 | Emilio (con agente) | PDF del informe (22 páginas) y de la presentación (13 diapositivas) en `docs/entrega/`, con enlaces en el README (sección «Entrega» y árbol de estructura). Se revisó el texto de los PDF: §6.4 ya explica las dos copias en sentidos opuestos, no quedan marcas de Markdown y la diapositiva de la demo lista las seis pestañas. T5.8 y T5.9 siguen abiertas: falta la relectura conjunta y la subida a D2L. |
