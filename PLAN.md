@@ -2,7 +2,7 @@
 
 Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cuándo está lista. Sale de la [propuesta v2](indicaciones/Propuesta%20de%20Proyecto%20de%20Redes%20STP%20vs%20MPLS.md) (ya ajustada al feedback del profesor), de las instrucciones del proyecto y del estado real del repositorio.
 
-**Última actualización:** 2026-12-02 21:00 · Emilio (con agente), borradores de T5.3 y T5.4, propuesta de revisión cruzada, informe y presentación en Google Drive (T5.1) y meta de medianoche
+**Última actualización:** 2026-12-02 21:30 · Emilio (con agente), secciones de Emilio del informe (T5.2) listas para pegar en el Doc; T5.3 y T5.4 vuelven a Andrés
 
 ## Fechas
 
@@ -139,6 +139,7 @@ Responsable: **Emilio** · Revisa: **Andrés** · Corre en Windows, sin Mininet.
   - Tormenta de broadcast: tabla de contadores de T1.3.
   - Visualización: el dashboard y qué muestra cada vista.
   - Avance (Emilio, con agente, 2 dic): borrador completo en [docs/informe/parte_emilio.md](docs/informe/parte_emilio.md), con las cifras verificadas contra `resultados/`. Falta la tabla de la tormenta (**[PENDIENTE T1.3]**, depende de la VM), la relectura de Emilio y pasarlo al formato final (T5.1). Emilio debe leerlo y entenderlo antes de darlo por suyo.
+  - Avance (Emilio, con agente, 2 dic ~21:30): secciones 1, 3, 4, 8 y 12 pulidas con el estilo de Emilio en [docs/informe/parte_emilio_para_pegar.md](docs/informe/parte_emilio_para_pegar.md), para pegar en el Doc con «Pegar desde Markdown» (el conector de Drive no edita un Doc existente). Correcciones: §4 explica la tormenta como dos copias que recorren el ciclo en sentidos opuestos (no «se multiplica en s1 y s4», observación de la hoja 2); §8 ya no repite las cifras ni el *bufferbloat* de las secciones 9 y 10; §12 sin barras invertidas en los comandos. La tabla de la tormenta ya está en el Doc, así que el [PENDIENTE T1.3] de arriba ya no aplica. Falta pegarlas en el Doc e insertar las figuras.
 - [ ] **T5.3** Informe, parte de Andrés — **para mié 2, tarde**
   - Etapa 1: decisiones y figuras (T0.4).
   - Escenario MPLS: LSP, etiquetas, sysctl, MTU 1600 y respuestas por IP a través de R2.
@@ -231,3 +232,4 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 | 2026-12-02 | Emilio (con agente) | Emilio confirma que la entrega y la presentación son el jue 3 dic (antes: entrega mié 2 y presentación la semana del 7). Se actualiza la tabla de fechas y se escribe [docs/plan_informe_presentacion.md](docs/plan_informe_presentacion.md): horario de esta noche y de mañana, estructura del informe por sección y responsable, guion de 12 diapositivas, demo con plan B y orden de recortes. Las revisiones cruzadas (T1.4, T2.3, T3.6, T4.5) quedan para mañana temprano, como estudio para la defensa. |
 | 2026-12-02 | Emilio (con agente) | Emilio toma T5.3 y T5.4 (responsable en el plan: Andrés), porque Andrés hizo tareas de Emilio. Borradores en `docs/informe/mpls_y_metodologia.md` y `docs/informe/resultados_y_conclusiones.md`; las cifras de T5.4 se recalcularon desde los 10 JSON y coinciden con `resultados/resumen.json`. No se marcan: faltan la relectura de Emilio, la revisión de Andrés y el formato final (T5.1). Propuesta de revisión cruzada según quién escribió cada parte, en Pendientes de decisión. |
 | 2026-12-02 | Emilio (con agente) | T5.1 completa: Emilio decide Google Docs y Google Slides, y la meta de tener todo listo hoy a las 00:00. Se crean en su Drive el informe (las 12 secciones; las de Emilio escritas, con la tabla de la tormenta ya llena con los datos de las dos VM; las de Andrés con guía y cifras; la tabla de resultados lista) y la presentación (12 diapositivas con viñetas, 5 imágenes y notas del orador). [docs/plan_informe_presentacion.md](docs/plan_informe_presentacion.md) se ajusta a la meta: revisiones cruzadas y ensayo pasan a esta noche. Falta compartir los dos archivos con Andrés. |
+| 2026-12-02 | Emilio (con agente) | T5.2: secciones 1, 3, 4, 8 y 12 pulidas en `docs/informe/parte_emilio_para_pegar.md` para pegar en el Doc; corrige la explicación de la tormenta (hoja 2) y quita repeticiones de §8. Emilio indica que Andrés escribe sus secciones (2, 5, 6, 7, 9, 10 y 11) en el mismo Doc, así que T5.3 y T5.4 vuelven a Andrés; los borradores de Emilio quedan como base. No se marca T5.2: falta pegarla en el Doc. |
