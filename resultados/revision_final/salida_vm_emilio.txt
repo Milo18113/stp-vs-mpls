@@ -1,0 +1,243 @@
+c1d9617 Merge pull request #7 from Milo18113/plan-t5-6
+1d9a694 PLAN: T5.6, revisión final desde un clon limpio en la VM
+fa57320 Tormenta: docstrings y corrida en la VM de Emilio
+=== 1 tests
+test_archivar_anteriores (test_dominio.ArchivosDeResultados.test_archivar_anteriores) ... ok
+test_ida_y_vuelta_de_una_repeticion (test_dominio.ArchivosDeResultados.test_ida_y_vuelta_de_una_repeticion) ... ok
+test_resumen (test_dominio.ArchivosDeResultados.test_resumen) ... ok
+test_desviacion_muestral (test_dominio.Estadistica.test_desviacion_muestral) ... ok
+test_media_cero (test_dominio.Estadistica.test_media_cero) ... ok
+test_no_mezcla_escenarios_ni_duraciones (test_dominio.Estadistica.test_no_mezcla_escenarios_ni_duraciones) ... ok
+test_resumir (test_dominio.Estadistica.test_resumir) ... ok
+test_un_valor (test_dominio.Estadistica.test_un_valor) ... ok
+test_vacio (test_dominio.Estadistica.test_vacio) ... ok
+test_error_de_conexion (test_dominio.ParseoIperf3.test_error_de_conexion) ... ok
+test_ignora_texto_antes_del_json (test_dominio.ParseoIperf3.test_ignora_texto_antes_del_json) ... ok
+test_salida_real (test_dominio.ParseoIperf3.test_salida_real) ... ok
+test_sin_json (test_dominio.ParseoIperf3.test_sin_json) ... ok
+test_perdida_parcial_con_errores (test_dominio.ParseoPing.test_perdida_parcial_con_errores) ... ok
+test_salida_real (test_dominio.ParseoPing.test_salida_real) ... ok
+test_sin_respuestas (test_dominio.ParseoPing.test_sin_respuestas) ... ok
+test_sin_resumen (test_dominio.ParseoPing.test_sin_resumen) ... ok
+test_bytes_transmitidos (test_dominio.ParseoProcNetDev.test_bytes_transmitidos) ... ok
+test_interfaz_inexistente (test_dominio.ParseoProcNetDev.test_interfaz_inexistente) ... ok
+test_paquetes_enviados (test_dominio.ParseoProcNetDev.test_paquetes_enviados) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.024s
+
+OK
+=== 2 stp
+Fase 1 - verificación de STP | 2026-12-02 19:56:05
+  ovs-vsctl (Open vSwitch) 3.3.9
+
+========================================================================
+Construcción: 4 switches OVS con STP y los mismos enlaces que MPLS
+========================================================================
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+  h1-eth0    <-> s1-eth1
+  s1-eth2    <-> s2-eth1
+  s1-eth3    <-> s3-eth1
+  s2-eth2    <-> s4-eth1
+  s3-eth2    <-> s4-eth2
+  s4-eth3    <-> h2-eth0
+
+========================================================================
+S1-S3: convergencia de STP (~30 s con forward delay de 15 s)
+========================================================================
+  >> [PASA ] S1: STP converge: ningún puerto en listening ni learning
+  convergió en 31.9 s
+  Raíz: s1   Prioridades: {'s1': 4096, 's2': 8192, 's3': 32768, 's4': 32768}
+  interfaz        rol          estado      
+  s1-eth1 (→ h1)  designated   forwarding  
+  s1-eth2 (→ s2)  designated   forwarding  
+  s1-eth3 (→ s3)  designated   forwarding  
+  s2-eth1 (→ s1)  root         forwarding  
+  s2-eth2 (→ s4)  designated   forwarding  
+  s3-eth1 (→ s1)  root         forwarding  
+  s3-eth2 (→ s4)  designated   forwarding  
+  s4-eth1 (→ s2)  root         forwarding  
+  s4-eth2 (→ s3)  alternate    blocking       <-- bloqueado
+  s4-eth3 (→ h2)  designated   forwarding  
+  `ovs-appctl stp/show` guardado en /home/stp-vs-mpls/revision_final/resultados/stp/verificacion/stp_show.txt
+  >> [PASA ] S2: La raíz es s1 (prioridad 4096)
+  >> [PASA ] S3: Un solo puerto bloqueado: s4-eth2 (s4 hacia s3)
+
+========================================================================
+S4-S6: conectividad y camino del tráfico
+========================================================================
+  [h1] ping 10.0.0.11 -> 0 % de pérdida
+  [h1] ping 10.0.0.12 -> 0 % de pérdida
+  captura s2-eth1.pcap      20 paquetes ICMP
+  captura s2-eth2.pcap      20 paquetes ICMP
+  captura s3-eth1.pcap       0 paquetes ICMP
+  captura s3-eth2.pcap       0 paquetes ICMP
+  >> [PASA ] S4: H1 alcanza 10.0.0.11 (flujo A)
+  >> [PASA ] S5: H1 alcanza 10.0.0.12 (flujo B)
+  >> [PASA ] S6: Todo el tráfico va por s2 y nada por s3 (un solo camino activo)
+
+========================================================================
+Resumen: 6 de 6 pruebas pasan
+========================================================================
+  PASA  S1  STP converge: ningún puerto en listening ni learning
+  PASA  S2  La raíz es s1 (prioridad 4096)
+  PASA  S3  Un solo puerto bloqueado: s4-eth2 (s4 hacia s3)
+  PASA  S4  H1 alcanza 10.0.0.11 (flujo A)
+  PASA  S5  H1 alcanza 10.0.0.12 (flujo B)
+  PASA  S6  Todo el tráfico va por s2 y nada por s3 (un solo camino activo)
+
+Resultados en /home/stp-vs-mpls/revision_final/resultados/stp/verificacion
+=== 3 mpls
+Fase 2 - verificación de MPLS | 2026-12-02 19:57:03
+  kernel 7.0.0-44-generic | ip utility, iproute2-6.1.0, libbpf 1.3.0
+
+========================================================================
+Construcción: 4 routers Linux y los mismos enlaces que STP
+========================================================================
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+  h1-eth0    <-> r1-eth0
+  r1-eth1    <-> r2-eth0
+  r1-eth2    <-> r3-eth0
+  r2-eth1    <-> r4-eth0
+  r3-eth1    <-> r4-eth1
+  r4-eth2    <-> h2-eth0
+
+========================================================================
+M1: configuración (MTU 1600 en el núcleo, rutas y LSP)
+========================================================================
+  35 comandos de configuración (detalle en la bitácora)
+  [r1] $ ip route show
+        10.0.1.0/24 dev r1-eth0 proto kernel scope link src 10.0.1.1 
+        10.0.2.0/24 via 10.0.12.2 dev r1-eth1 
+        10.0.2.11  encap mpls  100 via 10.0.12.2 dev r1-eth1 
+        10.0.2.12  encap mpls  200 via 10.0.13.3 dev r1-eth2 
+        10.0.12.0/24 dev r1-eth1 proto kernel scope link src 10.0.12.1 
+        10.0.13.0/24 dev r1-eth2 proto kernel scope link src 10.0.13.1
+  [r2] $ ip -f mpls route show
+        100 as to 101 via inet 10.0.24.4 dev r2-eth1
+  [r3] $ ip -f mpls route show
+        200 as to 201 via inet 10.0.34.4 dev r3-eth1
+  [r4] $ ip -f mpls route show
+        101 via inet 10.0.2.11 dev r4-eth2 
+        201 via inet 10.0.2.12 dev r4-eth2
+  >> [PASA ] M1: Rutas, LSP y sysctl se aplican sin errores y H1 recibe respuesta de .11 y .12
+
+========================================================================
+M2-M7: conectividad y etiquetas de cada LSP
+========================================================================
+  [h1] ping 10.0.2.11 -> 0 % de pérdida
+  [h1] ping 10.0.2.12 -> 0 % de pérdida
+  captura r2-eth0.pcap    10 ICMP |   5 con etiqueta
+  captura r2-eth1.pcap    10 ICMP |   5 con etiqueta
+  captura r3-eth0.pcap     0 ICMP |   5 con etiqueta
+  captura r3-eth1.pcap     0 ICMP |   5 con etiqueta
+  captura r4-eth2.pcap    20 ICMP |   0 con etiqueta
+  >> [PASA ] M2: H1 alcanza 10.0.2.11 (flujo A)
+  >> [PASA ] M3: H1 alcanza 10.0.2.12 (flujo B)
+  >> [PASA ] M4: LSP-A por r2: entra con 100 y sale con 101, hacia 10.0.2.11
+  >> [PASA ] M5: LSP-B por r3: entra con 200 y sale con 201, hacia 10.0.2.12
+  >> [PASA ] M6: Los flujos no se mezclan: cada router del medio solo lleva etiquetas de su LSP
+  >> [PASA ] M7: R4 quita las etiquetas: a H2 (r4-eth2) llega IP sin etiqueta de los dos flujos
+
+========================================================================
+M8: los dos flujos TCP a la vez
+========================================================================
+  iperf3 flujo A -> 10.0.2.11: 8.76 Mbps, 0 retransmisiones
+  iperf3 flujo B -> 10.0.2.12: 8.95 Mbps, 0 retransmisiones
+  RTT bajo carga: 181.2 ms | MB por r2: 6.488, por r3: 6.537
+  >> [PASA ] M8: Los dos flujos TCP a la vez (5 s) suman más de 15 Mbps (un solo camino da como máximo 10)
+
+========================================================================
+Resumen: 8 de 8 pruebas pasan
+========================================================================
+  PASA  M1  Rutas, LSP y sysctl se aplican sin errores y H1 recibe respuesta de .11 y .12
+  PASA  M2  H1 alcanza 10.0.2.11 (flujo A)
+  PASA  M3  H1 alcanza 10.0.2.12 (flujo B)
+  PASA  M4  LSP-A por r2: entra con 100 y sale con 101, hacia 10.0.2.11
+  PASA  M5  LSP-B por r3: entra con 200 y sale con 201, hacia 10.0.2.12
+  PASA  M6  Los flujos no se mezclan: cada router del medio solo lleva etiquetas de su LSP
+  PASA  M7  R4 quita las etiquetas: a H2 (r4-eth2) llega IP sin etiqueta de los dos flujos
+  PASA  M8  Los dos flujos TCP a la vez (5 s) suman más de 15 Mbps (un solo camino da como máximo 10)
+
+Resultados en /home/stp-vs-mpls/revision_final/resultados/mpls/verificacion
+=== 4 correr
+Fase 3 - medición | 2026-12-02 19:57:21
+  escenarios: stp, mpls | 1 repeticiones | 10 s por flujo
+  repeticiones anteriores de stp movidas a /home/stp-vs-mpls/revision_final/resultados/stp/anteriores/20261202_195721
+  repeticiones anteriores de mpls movidas a /home/stp-vs-mpls/revision_final/resultados/mpls/anteriores/20261202_195721
+
+========================================================================
+STP · repetición 1 de 1
+========================================================================
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+  A:   4.22 Mbps (0 retr.)  B:   4.22 Mbps (0 retr.)  | suma   8.44 Mbps | RTT   211.9 ms | red lista en 35 s
+  -> /home/stp-vs-mpls/revision_final/resultados/stp/rep_01.json
+
+========================================================================
+MPLS · repetición 1 de 1
+========================================================================
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+  A:   7.22 Mbps (0 retr.)  B:   7.22 Mbps (0 retr.)  | suma  14.43 Mbps | RTT   344.2 ms | red lista en 21 s
+  -> /home/stp-vs-mpls/revision_final/resultados/mpls/rep_01.json
+
+========================================================================
+Resumen (media ± desviación estándar)
+========================================================================
+  escenario          flujo A         flujo B              suma          RTT (ms)
+  stp           4.22 ±  0.00    4.22 ±  0.00      8.44 ±  0.00     211.9 ±   0.0
+            CV de la suma: 0.0 %  (n = 1)
+  mpls          7.22 ±  0.00    7.22 ±  0.00     14.43 ±  0.00     344.2 ±   0.0
+            CV de la suma: 0.0 %  (n = 1)
+  MPLS aprovecha 1.71 veces la capacidad que aprovecha STP
+
+  -> /home/stp-vs-mpls/revision_final/resultados/resumen.json
+=== 5 root
+=== 6 status
+ M resultados/bitacora_correr.txt
+ M resultados/mpls/rep_01.json
+ D resultados/mpls/rep_02.json
+ D resultados/mpls/rep_03.json
+ D resultados/mpls/rep_04.json
+ D resultados/mpls/rep_05.json
+ M resultados/mpls/verificacion/bitacora.txt
+ M resultados/mpls/verificacion/capturas/r2-eth0.pcap
+ M resultados/mpls/verificacion/capturas/r2-eth1.pcap
+ M resultados/mpls/verificacion/capturas/r3-eth0.pcap
+ M resultados/mpls/verificacion/capturas/r3-eth1.pcap
+ M resultados/mpls/verificacion/capturas/r4-eth2.pcap
+ M resultados/mpls/verificacion/resumen.json
+ M resultados/resumen.json
+ M resultados/stp/rep_01.json
+ D resultados/stp/rep_02.json
+ D resultados/stp/rep_03.json
+ D resultados/stp/rep_04.json
+ D resultados/stp/rep_05.json
+ M resultados/stp/verificacion/bitacora.txt
+ M resultados/stp/verificacion/capturas/s2-eth1.pcap
+ M resultados/stp/verificacion/capturas/s2-eth2.pcap
+ M resultados/stp/verificacion/capturas/s3-eth1.pcap
+ M resultados/stp/verificacion/capturas/s3-eth2.pcap
+ M resultados/stp/verificacion/resumen.json
+ M resultados/stp/verificacion/stp_show.txt
+?? resultados/mpls/anteriores/
+?? resultados/stp/anteriores/

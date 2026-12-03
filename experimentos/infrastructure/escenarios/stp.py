@@ -1,6 +1,6 @@
 """Escenario STP: los nodos del núcleo son switches Open vSwitch con Spanning Tree.
 
-Decisiones (ver .claude/plan.md, sección 3.1):
+Decisiones de diseño:
     - Una sola subred 10.0.0.0/24: en capa 2 toda la red es un dominio de
       broadcast, así que no hay routers ni rutas. H1 = .10, H2 = .11 y .12.
     - STP clásico (802.1D), sin controlador: OVS en modo standalone se comporta
