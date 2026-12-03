@@ -2,7 +2,7 @@
 
 Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cuándo está lista. Sale de la [propuesta v2](indicaciones/Propuesta%20de%20Proyecto%20de%20Redes%20STP%20vs%20MPLS.md) (ya ajustada al feedback del profesor), de las instrucciones del proyecto y del estado real del repositorio.
 
-**Última actualización:** 2026-12-02 21:00 · Emilio (con agente), borradores de T5.3 y T5.4, propuesta de revisión cruzada, informe y presentación en Google Drive (T5.1) y meta de medianoche
+**Última actualización:** 2026-12-02 21:50 · Emilio (con agente), pestaña Topología del dashboard (T4.7)
 
 ## Fechas
 
@@ -37,7 +37,7 @@ Horario de esta noche y de mañana, estructura del informe y guion de la present
 | [1. STP](#fase-1--escenario-stp) | Emilio | Andrés | 🟡 Código, verificación (6 de 6) y tormenta listos; falta revisión |
 | [2. MPLS](#fase-2--escenario-mpls) | Andrés | Emilio | 🟡 Código y verificación listos (8 de 8); falta revisión |
 | [3. Medición](#fase-3--medición) | Andrés | Emilio | 🟡 Corrida final lista (STP 9,48 Mbps, MPLS 18,96 Mbps); falta revisión |
-| [4. Dashboard](#fase-4--dashboard) | Emilio | Andrés | 🟡 Funciona con los datos reales y con capturas (T4.6); falta la revisión de Andrés |
+| [4. Dashboard](#fase-4--dashboard) | Emilio | Andrés | 🟡 Funciona con los datos reales, con capturas (T4.6) y con la pestaña Topología (T4.7); falta la revisión de Andrés |
 | [5. Revisión final, informe y entrega](#fase-5--revisión-final-informe-y-entrega-mié-2-dic) | Ambos | — | 🟡 Clon limpio pasa en las dos VM (T5.6); faltan recorrer los requisitos juntos, el informe y la entrega |
 | [6. Defensa](#fase-6--preparar-la-defensa-después-de-la-entrega) | Ambos | — | ⬜ Después de la entrega |
 
@@ -129,6 +129,8 @@ Responsable: **Emilio** · Revisa: **Andrés** · Corre en Windows, sin Mininet.
 - [x] **T4.4** Funciona con los JSON reales de T3.4 sin cambiar el código — ✅ 2026-12-02 · Andrés y Emilio (cada uno con agente) · evidencia: con los 10 JSON del PR #3 muestra 9,48 y 18,96 Mbps (2,00 veces), igual que `resultados/resumen.json`; probado con `streamlit.testing` y en el navegador (Andrés) y con `AppTest` en Windows: 0 excepciones y las 5 pestañas renderizan (Emilio)
 - [ ] **T4.5** Andrés revisa el dashboard — **para mié 2, 16:00**
 - [x] **T4.6** Capturas de pantalla del dashboard para el informe — Emilio — ✅ 2026-12-02 · Emilio (con agente) · evidencia: `dashboard/capturas/1_comparacion.png` … `5_datos.png` (una por pestaña, Chrome headless a 2x con los 10 JSON reales)
+- [x] **T4.7** Pestaña «Topología», la primera que se abre: la topología animada en tres modos (STP, tormenta sin STP y MPLS), con las cifras medidas de cada uno — Emilio (con agente) · revisa Andrés — ✅ 2026-12-02 · evidencia: `dashboard/topologia.py`, `dashboard/app.py` (`mostrar_topologia`), `resultados.leer_tormenta()`, `tests/test_topologia.py` (24 de 24 pruebas), `AppTest` con las 6 pestañas y los 3 modos sin excepciones, y `dashboard/capturas/0a_topologia_stp.png`, `0b_topologia_tormenta.png` y `0c_topologia_mpls.png`
+  - Trabajo nuevo que no estaba en el plan, pedido por Emilio. Es un cambio **después del congelamiento de las 18:00**, pero solo del dashboard: no toca los escenarios, la medición ni los resultados. Ver [Pendientes de decisión](#pendientes-de-decisión).
 
 ## Fase 5 — Revisión final, informe y entrega (mié 2 dic)
 
@@ -195,6 +197,7 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 
 - ~~**Formato del informe**~~ Decidido por Emilio (2 dic): Google Docs para el informe y Google Slides para las diapositivas (T5.1).
 - **Hora exacta de entrega** en D2L el jue 3 dic, y hora y duración de la presentación el mismo día.
+- **Pestaña Topología (T4.7) después del congelamiento.** Emilio la pidió el 2 dic por la noche. Cambia `dashboard/app.py` y agrega `dashboard/topologia.py`, `tests/test_topologia.py` y `leer_tormenta()` en `infrastructure/resultados.py`; el resto del código no cambia. Andrés debe revisarla y confirmar que entra en la entrega. Si no se acepta, se revierte quitando esos cambios y la pestaña del dashboard vuelve a ser la de antes (`app.py` solo cambia la lista de pestañas y una llamada).
 - **T4.2 (`datos_falsos.py`):** propuesta (Andrés y Emilio, cada uno con agente, 2 dic): darla por no necesaria y sacarla del alcance, porque el dashboard se hizo directamente con los datos reales. Lo deciden Emilio y Andrés.
 - **Revisión cruzada según quién escribió cada parte.** Propuesta (Emilio, con agente, 2 dic 20:50): como Andrés escribió la tormenta (T1.3) y el dashboard (T4.1, T4.3) y Emilio escribió T5.3 y T5.4, el revisor de esas partes debería ser el otro integrante. Lo deciden Emilio y Andrés.
 
@@ -231,3 +234,4 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 | 2026-12-02 | Emilio (con agente) | Emilio confirma que la entrega y la presentación son el jue 3 dic (antes: entrega mié 2 y presentación la semana del 7). Se actualiza la tabla de fechas y se escribe [docs/plan_informe_presentacion.md](docs/plan_informe_presentacion.md): horario de esta noche y de mañana, estructura del informe por sección y responsable, guion de 12 diapositivas, demo con plan B y orden de recortes. Las revisiones cruzadas (T1.4, T2.3, T3.6, T4.5) quedan para mañana temprano, como estudio para la defensa. |
 | 2026-12-02 | Emilio (con agente) | Emilio toma T5.3 y T5.4 (responsable en el plan: Andrés), porque Andrés hizo tareas de Emilio. Borradores en `docs/informe/mpls_y_metodologia.md` y `docs/informe/resultados_y_conclusiones.md`; las cifras de T5.4 se recalcularon desde los 10 JSON y coinciden con `resultados/resumen.json`. No se marcan: faltan la relectura de Emilio, la revisión de Andrés y el formato final (T5.1). Propuesta de revisión cruzada según quién escribió cada parte, en Pendientes de decisión. |
 | 2026-12-02 | Emilio (con agente) | T5.1 completa: Emilio decide Google Docs y Google Slides, y la meta de tener todo listo hoy a las 00:00. Se crean en su Drive el informe (las 12 secciones; las de Emilio escritas, con la tabla de la tormenta ya llena con los datos de las dos VM; las de Andrés con guía y cifras; la tabla de resultados lista) y la presentación (12 diapositivas con viñetas, 5 imágenes y notas del orador). [docs/plan_informe_presentacion.md](docs/plan_informe_presentacion.md) se ajusta a la meta: revisiones cruzadas y ensayo pasan a esta noche. Falta compartir los dos archivos con Andrés. |
+| 2026-12-02 | Emilio (con agente) | T4.7 (trabajo nuevo, después del congelamiento): pestaña «Topología» del dashboard, la primera que se abre. Dibuja la topología animada (SVG sin JavaScript) en tres modos: STP (s4-eth2 bloqueado), tormenta sin STP y MPLS (etiquetas 100 → 101 y 200 → 201); la cantidad de paquetes por flujo sale de los Mbps medidos y las cifras de la tormenta de esultados/tormenta/resumen.json. Código nuevo: dashboard/topologia.py, leer_tormenta() y 	ests/test_topologia.py (24 de 24 pruebas; uff limpio). Se rehacen las capturas del dashboard (con la pestaña nueva) y se agregan tres de la topología. Se actualizan README, la parte de Emilio del informe y el plan del informe. Pendiente de decisión: que Andrés revise y acepte el cambio. |

@@ -76,7 +76,7 @@ Unos 12 min (ajustar si D2L o el profesor dicen otra duración). Cada uno presen
 | 11 | Conclusiones | Andrés | 1:00 |
 | 12 | Preguntas | Los dos | — |
 
-**Demo:** el dashboard en vivo (corre en Windows, sin la VM): `streamlit run dashboard/app.py`. **Plan B:** las capturas de `dashboard/capturas/`, que ya están en las diapositivas 8–10. La tormenta en vivo no entra: tarda unos 2 min y no hay tiempo de prepararla.
+**Demo:** el dashboard en vivo (corre en Windows, sin la VM): `streamlit run dashboard/app.py`. Abre en la pestaña «Topología»: se recorren sus tres modos (STP, tormenta, MPLS) y después las pestañas con las mediciones. **Plan B:** las capturas de `dashboard/capturas/`, que ya están en las diapositivas 8–10. La tormenta en vivo no entra: tarda unos 2 min y no hay tiempo de prepararla.
 
 ## Si falta tiempo, se recorta en este orden
 
