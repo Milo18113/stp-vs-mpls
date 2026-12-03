@@ -2,7 +2,7 @@
 
 Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cuándo está lista. Sale de la [propuesta v2](indicaciones/Propuesta%20de%20Proyecto%20de%20Redes%20STP%20vs%20MPLS.md) (ya ajustada al feedback del profesor), de las instrucciones del proyecto y del estado real del repositorio.
 
-**Última actualización:** 2026-12-02 20:50 · Emilio (con agente), borradores de T5.3 y T5.4 y propuesta de revisión cruzada
+**Última actualización:** 2026-12-02 21:00 · Emilio (con agente), borradores de T5.3 y T5.4, propuesta de revisión cruzada, informe y presentación en Google Drive (T5.1) y meta de medianoche
 
 ## Fechas
 
@@ -10,8 +10,11 @@ Lista única de tareas del proyecto: quién hace cada una, quién la revisa y cu
 |---|---|
 | Tercer parcial | Mar 1 dic |
 | Congelar el código | Mié 2 dic, 18:00 |
-| **Entrega** (código, resultados e informe) | **Mié 2 dic, en la noche** (hora exacta en D2L: por confirmar) |
-| Presentación final | Semana del 7 dic (día exacto por confirmar) |
+| **Entrega** (código, resultados e informe) | **Jue 3 dic** (hora exacta en D2L: por confirmar) — cambio confirmado por Emilio el 2 dic |
+| **Presentación final** | **Jue 3 dic** (hora y duración por confirmar) — cambio confirmado por Emilio el 2 dic |
+| **Meta interna: todo listo** (informe subido, diapositivas, revisiones cruzadas y un ensayo) | **Mié 2 dic, medianoche** (00:00 del jue 3) — decidido por Emilio el 2 dic |
+
+Horario de esta noche y de mañana, estructura del informe y guion de la presentación: [docs/plan_informe_presentacion.md](docs/plan_informe_presentacion.md). Las fechas de cada tarea de las fases 5 y 6 se rigen por ese horario.
 
 **Enfoque:** hasta la entrega, que todo quede bien hecho y rápido, para terminar con una revisión completa del código. Después de entregar, estudiamos los detalles y preparamos la defensa.
 
@@ -129,7 +132,7 @@ Responsable: **Emilio** · Revisa: **Andrés** · Corre en Windows, sin Mininet.
 
 ## Fase 5 — Revisión final, informe y entrega (mié 2 dic)
 
-- [ ] **T5.1** Decidir el formato y el lugar del informe (ver [Pendientes de decisión](#pendientes-de-decisión)) — juntos — **lo antes posible**
+- [x] **T5.1** Decidir el formato y el lugar del informe (ver [Pendientes de decisión](#pendientes-de-decisión)) — juntos — ✅ 2026-12-02 · Emilio · evidencia: [informe en Google Docs](https://docs.google.com/document/d/1vnADmsv4tjfLqIAyCxn53eSdZDyTtfw8SshmbAjUxYM/edit) y [presentación en Google Slides](https://docs.google.com/presentation/d/1KwDCIbIFKf27bWi4qe9gERuaSNnNWdyLYd4btHPsSzk/edit), en el Drive de Emilio, editables con Claude por el conector de Google Drive
 - [ ] **T5.2** Informe, parte de Emilio — **para mié 2, tarde**
   - Introducción y problema: por qué STP deja un camino ocioso.
   - Escenario STP: topología, una sola subred, raíz forzada en s1, puerto bloqueado, tiempo de convergencia.
@@ -142,10 +145,12 @@ Responsable: **Emilio** · Revisa: **Andrés** · Corre en Windows, sin Mininet.
   - Diferencias con la propuesta v2: etiquetas 100→101 y 200→201 en lugar de los valores de ejemplo de la propuesta.
   - Metodología de medición: dos flujos `iperf3` simultáneos, `ping` bajo carga, repeticiones intercaladas y red armada desde cero en cada repetición.
   - Avance (Emilio, con agente, 2 dic 20:50): la hace Emilio en lugar de Andrés (decisión de Emilio, porque Andrés hizo tareas de Emilio: T1.3, T4.1, T4.3 y T4.4). Borrador completo en [docs/informe/mpls_y_metodologia.md](docs/informe/mpls_y_metodologia.md), con las cifras de `etapa1/`, `resultados/mpls/verificacion/` y el código. Falta que Emilio lo relea, que Andrés lo revise y pasarlo al formato final (T5.1).
+  - Avance (Emilio, con agente, 2 dic 20:50): la hace Emilio en lugar de Andrés (decisión de Emilio, porque Andrés hizo tareas de Emilio: T1.3, T4.1, T4.3 y T4.4). Borrador completo en [docs/informe/mpls_y_metodologia.md](docs/informe/mpls_y_metodologia.md), con las cifras de `etapa1/`, `resultados/mpls/verificacion/` y el código. Falta que Emilio lo relea, que Andrés lo revise y pasarlo al formato final (T5.1).
 - [ ] **T5.4** Resultados y conclusiones — Andrés redacta, Emilio revisa — **para mié 2, tarde**
   - Tabla de media, desviación y CV por escenario, gráficos del dashboard y comparación con la hipótesis (10 frente a 20 Mbps).
   - Conclusiones limitadas a este montaje: rendimiento sí, calidad de servicio en general no.
   - Trabajo futuro: tiempo de recuperación ante fallas (STP, RSTP y LSP de respaldo), PVST/MSTP y herramienta extendida.
+  - Avance (Emilio, con agente, 2 dic 20:50): la redacta Emilio en lugar de Andrés (misma decisión que T5.3), así que la revisa Andrés. Borrador completo en [docs/informe/resultados_y_conclusiones.md](docs/informe/resultados_y_conclusiones.md): tabla por escenario y por repetición (recalculada desde los 10 JSON; coincide con `resultados/resumen.json`), comparación con la hipótesis, cuatro resultados no esperados (reparto desigual en STP, *bufferbloat* en MPLS, tormenta antes del arping y corrida de prueba más baja en la VM de Emilio), conclusiones limitadas al montaje, recomendaciones y trabajo futuro. Falta que Emilio lo relea, que Andrés lo revise y pasarlo al formato final (T5.1).
   - Avance (Emilio, con agente, 2 dic 20:50): la redacta Emilio en lugar de Andrés (misma decisión que T5.3), así que la revisa Andrés. Borrador completo en [docs/informe/resultados_y_conclusiones.md](docs/informe/resultados_y_conclusiones.md): tabla por escenario y por repetición (recalculada desde los 10 JSON; coincide con `resultados/resumen.json`), comparación con la hipótesis, cuatro resultados no esperados (reparto desigual en STP, *bufferbloat* en MPLS, tormenta antes del arping y corrida de prueba más baja en la VM de Emilio), conclusiones limitadas al montaje, recomendaciones y trabajo futuro. Falta que Emilio lo relea, que Andrés lo revise y pasarlo al formato final (T5.1).
 - [ ] **T5.5** Actualizar el README: estado final, cómo correr todo de principio a fin y cómo abrir el dashboard — Emilio — **para mié 2, 17:00**
   - Avance (Emilio, con agente, 2 dic): tabla de estado actualizada, sección «Cómo abrir el dashboard» y estructura con `resultados/` y `dashboard/`. Falta: volver a actualizar la tabla de estado cuando se corra la tormenta en la VM (T1.3) y terminen las revisiones.
@@ -188,8 +193,8 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 
 ## Pendientes de decisión
 
-- **Formato del informe** (Word, Google Docs o Markdown a PDF) y dónde se escribe. Las instrucciones del proyecto no lo especifican.
-- **Hora exacta de entrega** en D2L el mié 2 dic.
+- ~~**Formato del informe**~~ Decidido por Emilio (2 dic): Google Docs para el informe y Google Slides para las diapositivas (T5.1).
+- **Hora exacta de entrega** en D2L el jue 3 dic, y hora y duración de la presentación el mismo día.
 - **T4.2 (`datos_falsos.py`):** propuesta (Andrés y Emilio, cada uno con agente, 2 dic): darla por no necesaria y sacarla del alcance, porque el dashboard se hizo directamente con los datos reales. Lo deciden Emilio y Andrés.
 - **Revisión cruzada según quién escribió cada parte.** Propuesta (Emilio, con agente, 2 dic 20:50): como Andrés escribió la tormenta (T1.3) y el dashboard (T4.1, T4.3) y Emilio escribió T5.3 y T5.4, el revisor de esas partes debería ser el otro integrante. Lo deciden Emilio y Andrés.
 
@@ -203,7 +208,7 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
   | Emilio | `dashboard/app.py` (T4.5) | Andrés | T4.5 pasa de Andrés a Emilio |
 
   Si se acepta, T6.2 (explicación cruzada) también conviene ajustarla: hoy pone a Andrés a explicar la tormenta y el dashboard, que escribió él.
-- **Presentación:** día exacto y si se piden diapositivas. Las instrucciones solo dicen que en la presentación final hay que poder explicar cualquier parte; no mencionan diapositivas.
+- **Presentación:** día confirmado (jue 3 dic); falta saber si se piden diapositivas. El plan de [docs/plan_informe_presentacion.md](docs/plan_informe_presentacion.md) las incluye. Las instrucciones solo dicen que en la presentación final hay que poder explicar cualquier parte; no mencionan diapositivas.
   - Propuesta (Andrés, con agente, 2 dic): la rúbrica, criterio 1a, evalúa «el uso de alguna herramienta TIC como PowerPoint» en la presentación, así que conviene preparar diapositivas aunque el profesor no las pida explícitamente.
 
 ## Bitácora
@@ -223,4 +228,6 @@ Semana del 7 dic. Objetivo: cualquiera de los dos explica cualquier parte.
 | 2026-12-02 | Emilio (con agente) | T1.3 repetida en la VM de Emilio (17:36): sin STP 975 182 paquetes en 5 s, con STP 23; `tormenta_empezo_antes_del_arping` = `true`, causado por *Neighbor Advertisement* de IPv6 a `ff02::1`, como en la VM de Andrés. Limpieza verificada: sin interfaces ni procesos colgados, `disable_ipv6` = 0 y sin archivos de root en `resultados/`. Los archivos de esta corrida quedan en `resultados/tormenta_vm_emilio/` para no pisar los de Andrés. |
 | 2026-12-02 | Andrés (con agente) | T5.6, parte del clon limpio: hecha por Andrés a las 17:19, antes del congelamiento, sobre 843f71d (fa57320 solo agrega docstrings). Pasan las pruebas del dominio (20 de 20), `verificar_stp` (6 de 6), `verificar_mpls` (8 de 8), la tormenta y la corrida de prueba (STP 9,47 Mbps, MPLS 18,92 Mbps). T5.6 queda abierta: falta recorrer la tabla de requisitos juntos. Desde las 18:00 no hay commits de código: el último cambio de código es fa57320 (17:48). La salida no se sube al repo porque sus `resultados/` pisarían los de la corrida final; queda en la VM de Andrés (`~/revision-final`). |
 | 2026-12-02 | Emilio (con agente) | T5.6, segunda corrida desde un clon limpio en la VM de Emilio (19:56, después del congelamiento, mismo código): todo pasa, pero la corrida de prueba da STP 8,44 y MPLS 14,43 Mbps, menos que en la VM de Andrés; se anota para las observaciones del informe (T5.4), sin repetir ni ajustar. Se sube solo la salida de texto (`resultados/revision_final/salida_vm_emilio.txt`), no los `resultados/` de ese clon. Se recorrió la tabla de requisitos: 7 de 10 filas con evidencia; las otras 3 esperan T5.4 y las revisiones cruzadas. Cambio de texto en `stp.py` (la referencia a `.claude/plan.md`) después de las 18:00, a pedido de Emilio: Andrés debe confirmarlo. T5.3 y T5.4 siguen sin marcar y sin archivo en el repo. |
+| 2026-12-02 | Emilio (con agente) | Emilio confirma que la entrega y la presentación son el jue 3 dic (antes: entrega mié 2 y presentación la semana del 7). Se actualiza la tabla de fechas y se escribe [docs/plan_informe_presentacion.md](docs/plan_informe_presentacion.md): horario de esta noche y de mañana, estructura del informe por sección y responsable, guion de 12 diapositivas, demo con plan B y orden de recortes. Las revisiones cruzadas (T1.4, T2.3, T3.6, T4.5) quedan para mañana temprano, como estudio para la defensa. |
 | 2026-12-02 | Emilio (con agente) | Emilio toma T5.3 y T5.4 (responsable en el plan: Andrés), porque Andrés hizo tareas de Emilio. Borradores en `docs/informe/mpls_y_metodologia.md` y `docs/informe/resultados_y_conclusiones.md`; las cifras de T5.4 se recalcularon desde los 10 JSON y coinciden con `resultados/resumen.json`. No se marcan: faltan la relectura de Emilio, la revisión de Andrés y el formato final (T5.1). Propuesta de revisión cruzada según quién escribió cada parte, en Pendientes de decisión. |
+| 2026-12-02 | Emilio (con agente) | T5.1 completa: Emilio decide Google Docs y Google Slides, y la meta de tener todo listo hoy a las 00:00. Se crean en su Drive el informe (las 12 secciones; las de Emilio escritas, con la tabla de la tormenta ya llena con los datos de las dos VM; las de Andrés con guía y cifras; la tabla de resultados lista) y la presentación (12 diapositivas con viñetas, 5 imágenes y notas del orador). [docs/plan_informe_presentacion.md](docs/plan_informe_presentacion.md) se ajusta a la meta: revisiones cruzadas y ensayo pasan a esta noche. Falta compartir los dos archivos con Andrés. |
