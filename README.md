@@ -66,7 +66,7 @@ pip install -r dashboard/requirements.txt
 streamlit run dashboard/app.py
 ```
 
-Se abre en `http://localhost:8501`. Las capturas de cada pestaña, con los resultados de la corrida final, están en [`dashboard/capturas/`](dashboard/capturas/).
+Se abre en `http://localhost:8501`, en la pestaña «Topología», que muestra de forma animada cómo funciona STP, la tormenta sin STP y MPLS. Las capturas de cada pestaña, con los resultados de la corrida final, están en [`dashboard/capturas/`](dashboard/capturas/).
 
 ## Estructura
 

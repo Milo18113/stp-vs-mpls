@@ -6,8 +6,9 @@ Mininet, así que funciona en Windows. Desde la raíz del repo:
     pip install -r dashboard/requirements.txt
     streamlit run dashboard/app.py
 
-Vistas: comparación de las tasas, estabilidad por repetición, latencia bajo
-carga, contexto (camino de STP y LSP de MPLS) y la tabla con todos los datos.
+Vistas: topología animada (abre primero), comparación de las tasas, estabilidad
+por repetición, latencia bajo carga, contexto (camino de STP y LSP de MPLS) y la
+tabla con todos los datos.
 """
 
 import sys
@@ -19,7 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd  # noqa: E402
 import plotly.graph_objects as go  # noqa: E402
 import streamlit as st  # noqa: E402
+import streamlit.components.v1 as components  # noqa: E402
 
+from dashboard.topologia import svg_topologia  # noqa: E402
 from experimentos.config import DIR_RESULTADOS  # noqa: E402
 from experimentos.domain.estadistica import resumir  # noqa: E402
 from experimentos.domain.modelos import ESCENARIOS, Repeticion, ResumenEscenario  # noqa: E402
@@ -118,6 +121,45 @@ def grafico_latencia(reps: dict[str, list[Repeticion]]) -> go.Figure:
     return fig
 
 
+def mostrar_topologia(reps: dict[str, list[Repeticion]], resumenes: dict[str, ResumenEscenario]) -> None:
+    """Topología animada de STP, de la tormenta sin STP y de MPLS, con las cifras medidas."""
+    tormenta = resultados.leer_tormenta(Path(DIR_RESULTADOS))
+    modos = {'stp': 'STP', 'tormenta': 'Sin STP (tormenta)', 'mpls': 'MPLS'}
+    disponibles = [m for m in modos if (m in resumenes) or (m == 'tormenta' and tormenta)]
+    modo = st.radio('Qué mostrar', disponibles, format_func=modos.get, horizontal=True)
+
+    escenario = 'mpls' if modo == 'mpls' else 'stp'  # la tormenta usa la red de STP
+    if escenario in resumenes:
+        por_flujo = resumenes[escenario].mbps_por_flujo
+        mbps_a, mbps_b = por_flujo['A'].media, por_flujo['B'].media
+    else:
+        mbps_a = mbps_b = 0
+    components.html(svg_topologia(modo, mbps_a, mbps_b), height=400)
+
+    if modo == 'stp':
+        meta = reps['stp'][0].metadatos
+        st.markdown(
+            f"STP deja **un solo camino activo**: bloquea `s4-eth2` para romper el ciclo. Los dos "
+            f"flujos comparten s1 → s2 → s4: **{mbps_a:.2f} + {mbps_b:.2f} = "
+            f"{resumenes['stp'].suma_mbps.media:.2f} Mbps** (media de {resumenes['stp'].suma_mbps.n} "
+            f"repeticiones). Tarda ~{meta.get('segundos_convergencia', '?')} s en converger.")
+    elif modo == 'tormenta':
+        sin_stp, con_stp = f"{tormenta['sin_stp']:,}".replace(',', ' '), tormenta['con_stp']
+        st.markdown(
+            f'Sin STP el ciclo s1 – s2 – s4 – s3 hace circular un solo broadcast sin fin: '
+            f'**{sin_stp} paquetes en 5 s**, frente a **{con_stp}** con STP. Una trama Ethernet '
+            f'no tiene TTL. Solo dentro de Mininet.')
+    else:
+        st.markdown(
+            f"Cada flujo tiene su LSP, con la etiqueta que cambia en cada router (R1 inserta, "
+            f"R2 y R3 intercambian, R4 quita): **{mbps_a:.2f} + {mbps_b:.2f} = "
+            f"{resumenes['mpls'].suma_mbps.media:.2f} Mbps**"
+            + (f" ({resumenes['mpls'].suma_mbps.media / resumenes['stp'].suma_mbps.media:.2f} "
+               'veces STP).' if 'stp' in resumenes else '.'))
+    st.caption('Animación ilustrativa: lo medido es la cantidad de paquetes por flujo '
+               '(proporcional a sus Mbps) y las cifras de abajo.')
+
+
 def main() -> None:
     st.set_page_config(page_title='STP vs MPLS', layout='wide')
     st.title('STP vs MPLS en Mininet')
@@ -145,8 +187,11 @@ def main() -> None:
     st.caption(f"{', '.join(f'{NOMBRES[e]}: {len(lista)} repeticiones' for e, lista in reps.items())}"
                f" de {', '.join(map(str, duraciones))} s, intercaladas, con la red armada desde cero.")
 
-    comparacion, estabilidad, latencia, contexto, datos = st.tabs(
-        ['Comparación', 'Estabilidad', 'Latencia', 'Contexto', 'Datos'])
+    topologia, comparacion, estabilidad, latencia, contexto, datos = st.tabs(
+        ['Topología', 'Comparación', 'Estabilidad', 'Latencia', 'Contexto', 'Datos'])
+
+    with topologia:
+        mostrar_topologia(reps, resumenes)
 
     with comparacion:
         st.plotly_chart(grafico_comparacion(resumenes), width='stretch')

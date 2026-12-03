@@ -5,7 +5,8 @@ No importa Mininet, así que el dashboard lo puede usar en Windows.
     resultados/
     ├── stp/rep_01.json ... rep_05.json     una `Repeticion` por archivo
     ├── mpls/rep_01.json ... rep_05.json
-    └── resumen.json                        ver guardar_resumen()
+    ├── resumen.json                        ver guardar_resumen()
+    └── tormenta/resumen.json               lo escribe tormenta_broadcast.py; ver leer_tormenta()
 """
 
 import datetime
@@ -82,3 +83,17 @@ def leer_resumen(directorio: Path = DIR_RESULTADOS) -> dict[str, ResumenEscenari
     datos = json.loads((directorio / ARCHIVO_RESUMEN).read_text(encoding='utf-8'))
     return {nombre: ResumenEscenario.desde_dict(resumen)
             for nombre, resumen in datos['escenarios'].items()}
+
+
+def leer_tormenta(directorio: Path = DIR_RESULTADOS) -> dict[str, int]:
+    """Paquetes en los 5 s posteriores al arping de la demo de la tormenta de broadcast.
+
+    Returns:
+        {'sin_stp': ..., 'con_stp': ...}, o un diccionario vacío si la demo no se ha corrido.
+    """
+    ruta = directorio / 'tormenta' / 'resumen.json'
+    if not ruta.exists():
+        return {}
+    casos = json.loads(ruta.read_text(encoding='utf-8'))['casos']
+    claves = {'sin STP': 'sin_stp', 'con STP': 'con_stp'}
+    return {claves[caso['caso']]: caso['paquetes_despues'] for caso in casos}
