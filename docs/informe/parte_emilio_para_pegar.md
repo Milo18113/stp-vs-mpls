@@ -72,19 +72,24 @@ En los 5 s posteriores al arping pasaron **1 050 153 paquetes sin STP** (unos 21
 
 El dashboard (`dashboard/app.py`, con Streamlit y Plotly) **solo lee los JSON de `resultados/`**. No ejecuta Mininet ni mide nada, así que corre en cualquier computador con `streamlit run dashboard/app.py`. Recalcula la media, la desviación y el CV de las repeticiones con el mismo código de dominio que usa la medición, y la lectura de los archivos está separada de los gráficos. La prioridad del proyecto son los experimentos; el dashboard es el complemento que reúne los resultados.
 
-Arriba muestra las cifras principales: la suma de cada escenario con su desviación y CV, y la razón MPLS / STP. Debajo hay cinco pestañas:
+Arriba muestra las cifras principales: la suma de cada escenario con su desviación y CV, y la razón MPLS / STP. Debajo hay seis pestañas:
 
 | Pestaña | Qué muestra | Para qué sirve |
 |---|---|---|
+| Topología (la primera que se abre) | La topología animada en tres modos: STP con s4-eth2 bloqueado, la tormenta sin STP y MPLS con sus etiquetas. La cantidad de paquetes de cada flujo es proporcional a sus Mbps medidos | Explicar en un minuto qué hace cada escenario antes de ver los números. La animación es ilustrativa: solo la cantidad de paquetes sale de las mediciones |
 | Comparación | Barras por flujo (A, B y suma) y escenario, media ± desviación, con líneas en 10 y 20 Mbps | Ver de un vistazo si cada escenario llega a la capacidad de uno o de dos caminos |
 | Estabilidad | Un punto por repetición (suma, flujo A o flujo B) | Ver si las cinco corridas dieron lo mismo y detectar repeticiones atípicas |
 | Latencia | Caja del RTT promedio del ping bajo carga, y tabla de pings y retransmisiones | Comparar la latencia, con la advertencia de que bajo carga mide la cola del enlace |
 | Contexto | En STP: raíz, puerto bloqueado, convergencia y camino activo. En MPLS: los dos LSP, el MTU y los MB por R2 y R3 | Relacionar los números con la configuración de cada escenario |
 | Datos | Tabla con todas las repeticiones | Rastrear cualquier cifra hasta su JSON |
 
-[Figura: dashboard/capturas/4_contexto.png]
+[Figura: dashboard/capturas/0a_topologia_stp.png]
 
-Figura N. Pestaña Contexto del dashboard con la corrida final. Las capturas de Comparación, Estabilidad y Latencia se leen en las secciones 9 y 10.
+[Figura: dashboard/capturas/0b_topologia_tormenta.png]
+
+[Figura: dashboard/capturas/0c_topologia_mpls.png]
+
+Figura N. Pestaña Topología en sus tres modos: STP, tormenta sin STP y MPLS. Las capturas de Comparación, Estabilidad y Latencia se leen en las secciones 9 y 10.
 
 ## 12. Reproducibilidad
 
